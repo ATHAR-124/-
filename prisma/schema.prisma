@@ -1,0 +1,194 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  password     String
+  name         String?
+  role               Role      @default(MEMBER)
+  isActive           Boolean   @default(true)
+  mustChangePassword Boolean   @default(false)
+  tokenVersion       Int       @default(0)
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  coursesCreated Course[]     @relation("InstructorCourses")
+  enrollments    Enrollment[]
+  reviews        Review[]
+  activityLogs   ActivityLog[]
+  targetLogs     ActivityLog[] @relation("ActivityTargetUser")
+}
+
+enum Role {
+  MEMBER
+  INSTRUCTOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+model Course {
+  id           String         @id @default(cuid())
+  title        String
+  slug         String         @unique
+  description  String
+  coverImage   String?
+  price        Int            // in EGP cents
+  isFree       Boolean        @default(false)
+  language     Language
+  status       CourseStatus   @default(PENDING)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  instructorId String
+  instructor   User           @relation("InstructorCourses", fields: [instructorId], references: [id])
+  lessons      Lesson[]
+  materials    Material[]
+  exam         Exam?
+  enrollments  Enrollment[]
+  reviews      Review[]
+}
+
+enum Language {
+  AR
+  EN
+}
+
+enum CourseStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  title     String
+  order     Int
+  duration  Int
+  videoUrl  String?
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Material {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Exam {
+  id        String   @id @default(cuid())
+  title     String
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+  questions ExamQuestion[]
+  createdAt DateTime @default(now())
+
+  @@unique([courseId])
+}
+
+model ExamQuestion {
+  id        String    @id @default(cuid())
+  text      String
+  options   Json
+  answer    String
+  examId    String
+  exam      Exam      @relation(fields: [examId], references: [id])
+  createdAt DateTime  @default(now())
+}
+
+model Enrollment {
+  id            String   @id @default(cuid())
+  userId        String
+  courseId      String
+  purchased     Boolean  @default(false)
+  accessGranted Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user    User      @relation(fields: [userId], references: [id])
+  course  Course    @relation(fields: [courseId], references: [id])
+  payments Payment[]
+  progress Progress?
+
+  @@unique([userId, courseId])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  enrollmentId  String
+  amount        Int
+  proof         String
+  status        PaymentStatus @default(PENDING)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int
+  comment   String?
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+model Progress {
+  id               String   @id @default(cuid())
+  enrollmentId     String
+  completedLessons Int      @default(0)
+  examPassed       Boolean  @default(false)
+  examScore        Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+
+  @@unique([enrollmentId])
+}
+
+model LoginAttempt {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  failures    Int       @default(0)
+  lockedUntil DateTime?
+  updatedAt   DateTime  @updatedAt
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  targetId   String?
+  targetType String?
+  details    Json
+  createdAt  DateTime @default(now())
+
+  actor      User       @relation(fields: [actorId], references: [id])
+  targetUser User?      @relation("ActivityTargetUser", fields: [targetId], references: [id])
+}

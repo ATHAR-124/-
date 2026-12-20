@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 24% 4%;
+    --foreground: 210 20% 96%;
+    --card: 220 18% 8%;
+    --border: 220 12% 18%;
+    --accent: 45 90% 58%;
+    --muted: 220 14% 12%;
+    --muted-foreground: 220 10% 66%;
+    --surface: 12 15 20;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+    background-color: #050608;
+  }
+
+  body {
+    font-family: "Tajawal", system-ui, sans-serif;
+    line-height: 1.6;
+    background-color: transparent;
+    color: hsl(var(--foreground));
+  }
+
+}
+
+/* Shared page background — fades in gradually with transparency on every route. */
+.athar-page-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/athar-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 0;
+  animation: athar-background-in 2.4s ease-out 0.1s forwards;
+}
+
+@keyframes athar-background-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  /* Exact classes only — hover:bg-white/5 and other variants stay intact. */
+  .bg-sand-50 {
+    background-color: rgb(5 7 10 / 0.74) !important;
+  }
+
+  .bg-white {
+    background-color: rgb(var(--surface) / 0.82) !important;
+  }
+
+  .bg-white\/80 {
+    background-color: rgb(12 15 20 / 0.8) !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: #d4ad45;
+    color: #0b0d10;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 10px 24px -12px rgba(212, 173, 69, 0.55);
+  }
+
+  .btn-primary:hover {
+    background-color: #ecdca8;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background-color: rgba(18, 22, 28, 0.82);
+    color: hsl(var(--foreground));
+    border: 1px solid #4a3617;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #1d170c;
+    transform: translateY(-2px);
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: "Tajawal", system-ui, sans-serif;
+    border-radius: 0.75rem;
+    border: 1px solid #2a303a;
+    background-color: rgba(12, 15, 20, 0.9);
+    color: hsl(var(--foreground));
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  .card {
+    background-color: hsl(var(--card) / 0.85);
+    border: 1px solid #2a303a;
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+  }
+  .card-3d:hover {
+    transform: translateY(-8px) perspective(1000px) rotateX(2deg) rotateY(-2deg);
+    box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.75);
+    border-color: #8a672a;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #d4ad45;
+    outline-offset: 2px;
+  }
+}
