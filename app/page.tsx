@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HomeHero from "@/components/hero/HomeHero";
+import ExploreHub from "@/components/home/ExploreHub";
 import AdminPortalLink from "@/components/ui/AdminPortalLink";
 import BrandLogo from "@/components/ui/BrandLogo";
 import SiteFooter from "@/components/ui/SiteFooter";
@@ -40,6 +41,7 @@ export default function HomePage() {
     <main dir="rtl" className="min-h-screen bg-sand-50 text-ink-900">
       <SiteNav />
       <HomeHero />
+      <ExploreHub />
 
       <section className="mx-auto max-w-7xl px-4 py-14">
         <div className="mb-8 flex items-end justify-between gap-4">
