@@ -25,7 +25,10 @@ export default async function DashboardPage() {
     where: { userId: session.user.id },
     include: {
       course: {
-        include: { instructor: { select: { name: true } } },
+        include: {
+          instructor: { select: { name: true } },
+          _count: { select: { lessons: true } },
+        },
       },
       progress: true,
     },
@@ -83,6 +86,29 @@ export default async function DashboardPage() {
                       {enrollment.course.instructor.name || "مقدم"} •{" "}
                       {enrollment.course.language === "AR" ? "عربي" : "English"}
                     </div>
+                    {enrollment.progress && enrollment.course._count.lessons > 0 && (
+                      <div className="mt-2 flex max-w-[240px] items-center gap-2">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                          <div
+                            className="h-full rounded-full bg-brand-500"
+                            style={{
+                              width: `${Math.min(
+                                100,
+                                Math.round(
+                                  (enrollment.progress.completedLessons /
+                                    enrollment.course._count.lessons) *
+                                    100,
+                                ),
+                              )}%`,
+                            }}
+                          />
+                        </div>
+                        <span className="text-[11px] text-ink-400">
+                          {enrollment.progress.completedLessons}/
+                          {enrollment.course._count.lessons}
+                        </span>
+                      </div>
+                    )}
                     <div className="text-sm mt-1">
                       {enrollment.accessGranted ? (
                         <span className="text-brand-600">الوصول متاح</span>

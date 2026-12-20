@@ -2,7 +2,9 @@ import { getCurrentSession } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 
+import { calculateProgress, canAccessCourseContent, getNextLesson } from "@/lib/learning-progress";
 import { prisma } from "@/lib/prisma";
+import LessonPlayer from "./LessonPlayer";
 
 export const dynamic = "force-dynamic";
 
@@ -30,13 +32,20 @@ export default async function DashboardCoursePage({
 
   const enrollment = await prisma.enrollment.findUnique({
     where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
-    include: { progress: true },
+    include: {
+      progress: true,
+      lessonCompletions: { select: { lessonId: true } },
+    },
   });
 
-  const isAdminOrInstructor =
-    session.user.role === "ADMIN" || session.user.id === course.instructorId;
+  const hasAccess = canAccessCourseContent({
+    role: session.user.role,
+    userId: session.user.id,
+    instructorId: course.instructorId,
+    accessGranted: enrollment?.accessGranted ?? false,
+  });
 
-  if (!isAdminOrInstructor && !enrollment?.accessGranted) {
+  if (!hasAccess) {
     return (
       <main dir="rtl" className="min-h-screen bg-sand-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-xl shadow-card p-8 max-w-md text-center">
@@ -55,6 +64,10 @@ export default async function DashboardCoursePage({
     );
   }
 
+  const completedLessonIds = enrollment?.lessonCompletions.map((item) => item.lessonId) ?? [];
+  const progress = calculateProgress(course.lessons.length, completedLessonIds);
+  const nextLesson = getNextLesson(course.lessons, completedLessonIds);
+
   return (
     <main dir="rtl" className="min-h-screen bg-sand-50">
       <div className="max-w-5xl mx-auto px-4 py-8">
@@ -69,29 +82,12 @@ export default async function DashboardCoursePage({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <section className="bg-white rounded-xl shadow-card p-6">
-              <h2 className="text-xl font-bold text-ink-900 mb-4">الدروس</h2>
-              {course.lessons.length === 0 ? (
-                <p className="text-ink-500">لا توجد دروس بعد.</p>
-              ) : (
-                <ul className="space-y-3">
-                  {course.lessons.map((lesson, index) => (
-                    <li
-                      key={lesson.id}
-                      className="flex items-center justify-between gap-4 border-b border-white/10 last:border-b-0 pb-3 last:pb-0"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-sm font-semibold">
-                          {index + 1}
-                        </span>
-                        <span className="text-ink-900">{lesson.title}</span>
-                      </div>
-                      <span className="text-sm text-ink-500 shrink-0">{lesson.duration} دقيقة</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            <LessonPlayer
+              courseSlug={course.slug}
+              lessons={course.lessons}
+              completedLessonIds={completedLessonIds}
+              canTrackProgress={Boolean(enrollment)}
+            />
 
             {course.exam && (
               <section className="bg-white rounded-xl shadow-card p-6">
@@ -135,15 +131,31 @@ export default async function DashboardCoursePage({
             </section>
 
             <section className="bg-white rounded-xl shadow-card p-6">
-              <h2 className="text-lg font-bold text-ink-900 mb-2">التقدّم</h2>
-              {enrollment?.progress ? (
-                <div className="text-sm text-ink-600 space-y-1">
-                  <p>دروس مكتملة: {enrollment.progress.completedLessons}</p>
-                  <p>الامتحان: {enrollment.progress.examPassed ? "ناجح" : "لم يُجتز بعد"}</p>
+              <h2 className="text-lg font-bold text-ink-900 mb-3">التقدّم</h2>
+              <div className="space-y-3 text-sm text-ink-600">
+                <div className="flex items-center justify-between">
+                  <span>دروس مكتملة</span>
+                  <span className="font-semibold text-brand-400">
+                    {progress.completed} / {progress.total}
+                  </span>
                 </div>
-              ) : (
-                <p className="text-sm text-ink-500">لم يبدأ التقدّم بعد.</p>
-              )}
+                <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-l from-brand-500 to-brand-300"
+                    style={{ width: `${progress.percent}%` }}
+                  />
+                </div>
+                <p className="text-xs text-ink-500">
+                  {progress.isComplete
+                    ? "أكملت كل دروس الكورس 🎉"
+                    : nextLesson
+                      ? `الدرس التالي: ${nextLesson.title}`
+                      : "ابدأ أول درس."}
+                </p>
+                <p className="border-t border-white/10 pt-3 text-xs text-ink-500">
+                  الامتحان: {enrollment?.progress?.examPassed ? "ناجح" : "لم يُجتز بعد"}
+                </p>
+              </div>
             </section>
           </aside>
         </div>

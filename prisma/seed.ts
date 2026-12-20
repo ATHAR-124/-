@@ -3,6 +3,13 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+// Short public sample clips so the demo player actually plays.
+const demoVideos = [
+  "https://media.w3.org/2010/05/sintel/trailer.mp4",
+  "https://www.w3schools.com/html/mov_bbb.mp4",
+  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+];
+
 async function main() {
   console.log("🌱 Seeding أثر platform...");
 
@@ -68,7 +75,7 @@ async function main() {
       data: {
         ...lesson,
         courseId: freeCourse.id,
-        videoUrl: `https://storage.example.com/courses/manara-development/lesson-${lesson.order}.mp4`,
+        videoUrl: demoVideos[(lesson.order - 1) % demoVideos.length],
       },
     });
   }
@@ -147,7 +154,7 @@ async function main() {
       data: {
         ...lesson,
         courseId: pendingCourse.id,
-        videoUrl: `https://storage.example.com/courses/effective-communication/lesson-${lesson.order}.mp4`,
+        videoUrl: demoVideos[(lesson.order - 1) % demoVideos.length],
       },
     });
   }
