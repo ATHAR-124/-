@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
 import SiteNav from "@/components/ui/SiteNav";
 import PageBackground from "@/components/ui/PageBackground";
+import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
 
 export const metadata: Metadata = {
   title: {
@@ -48,6 +49,7 @@ export default function RootLayout({
         <PageBackground />
         <SiteNav />
         {children}
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
