@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import SiteNav from "@/components/ui/SiteNav";
 import PageBackground from "@/components/ui/PageBackground";
 import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
+import InstallPrompt from "@/components/pwa/InstallPrompt";
 
 export const metadata: Metadata = {
   title: {
@@ -50,6 +51,7 @@ export default function RootLayout({
         <SiteNav />
         {children}
         <ServiceWorkerRegister />
+        <InstallPrompt />
       </body>
     </html>
   );
