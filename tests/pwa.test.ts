@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isIosDevice, isStandalone, shouldShowInstallHint } from "../lib/pwa.ts";
+
+test("isIosDevice detects iPhone and iPad user agents", () => {
+  assert.equal(isIosDevice("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"), true);
+  assert.equal(isIosDevice("Mozilla/5.0 (iPad; CPU OS 16_0 like Mac OS X)"), true);
+  assert.equal(isIosDevice("Mozilla/5.0 (Windows NT 10.0; Win64; x64)"), false);
+  assert.equal(isIosDevice("Mozilla/5.0 (Linux; Android 14; Pixel 8)"), false);
+});
+
+test("isStandalone treats installed display modes and iOS standalone as installed", () => {
+  assert.equal(isStandalone("standalone", false), true);
+  assert.equal(isStandalone("minimal-ui", false), true);
+  assert.equal(isStandalone("fullscreen", false), true);
+  assert.equal(isStandalone("browser", true), true);
+  assert.equal(isStandalone("browser", false), false);
+});
+
+test("shouldShowInstallHint hides when installed or dismissed", () => {
+  assert.equal(shouldShowInstallHint({ isIos: false, standalone: true, dismissed: false }), false);
+  assert.equal(shouldShowInstallHint({ isIos: true, standalone: false, dismissed: true }), false);
+  assert.equal(shouldShowInstallHint({ isIos: true, standalone: false, dismissed: false }), true);
+});
