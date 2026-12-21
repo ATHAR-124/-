@@ -89,13 +89,17 @@ async function main() {
     },
   });
 
-  // Create exam for free course
-  const exam = await prisma.exam.create({
+  // Create exam for free course (only if not exists - Exam has unique constraint on courseId)
+  const existingFreeExam = await prisma.exam.findFirst({
+    where: { courseId: freeCourse.id },
+  });
+
+  const freeExam = existingFreeExam || (await prisma.exam.create({
     data: {
       title: "اختبار تطوير الذات",
       courseId: freeCourse.id,
     },
-  });
+  }));
 
   const questions = [
     {
@@ -120,15 +124,17 @@ async function main() {
 
   for (const q of questions) {
     await prisma.examQuestion.create({
-      data: { ...q, examId: exam.id },
+      data: { ...q, examId: freeExam.id },
     });
   }
 
-  console.log("✅ Free course created");
+  console.log("✅ Free course created with exam");
 
   // Create a paid pending course (from instructor)
-  const pendingCourse = await prisma.course.create({
-    data: {
+  const pendingCourse = await prisma.course.upsert({
+    where: { slug: "effective-communication" },
+    update: {},
+    create: {
       title: "فن التواصل الفعال في العمل",
       slug: "effective-communication",
       description: "كورس متقدم للتواصل المهني. 12 درس فيديو، 8 مواد PDF، وامتحان تقييمي. مناسب للموظفين والمديرين.",
@@ -168,13 +174,17 @@ async function main() {
     },
   });
 
-  // Create exam for pending course
-  const pendingExam = await prisma.exam.create({
+  // Create exam for pending course (Exam has unique constraint on courseId)
+  const existingPendingExam = await prisma.exam.findFirst({
+    where: { courseId: pendingCourse.id },
+  });
+
+  const pendingExamResult = existingPendingExam || (await prisma.exam.create({
     data: {
       title: "اختبار التواصل الفعال",
       courseId: pendingCourse.id,
     },
-  });
+  }));
 
   const pendingQuestions = [
     {
@@ -190,7 +200,7 @@ async function main() {
 
   for (const q of pendingQuestions) {
     await prisma.examQuestion.create({
-      data: { ...q, examId: pendingExam.id },
+      data: { ...q, examId: pendingExamResult.id },
     });
   }
 
@@ -244,9 +254,16 @@ async function main() {
 
   console.log("✅ Review created");
 
-  // Create enrollment for member on pending course (with rejected payment)
-  const memberEnrollment = await prisma.enrollment.create({
-    data: {
+  // Create enrollment for member on pending course (with rejected payment) - use upsert to avoid unique constraint
+  const memberEnrollment = await prisma.enrollment.upsert({
+    where: {
+      userId_courseId: {
+        userId: member.id,
+        courseId: pendingCourse.id,
+      },
+    },
+    update: {},
+    create: {
       userId: member.id,
       courseId: pendingCourse.id,
       purchased: true,
