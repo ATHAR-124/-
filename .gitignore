@@ -10,3 +10,4 @@ prisma/dev.db-journal
 *.log
 next-env.d.ts
 *.tsbuildinfo
+.superpowers/
