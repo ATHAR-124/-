@@ -9,7 +9,7 @@ import type { AdminIdentity } from "@/lib/admin-auth";
 
 const links = [
   { href: "/admin", label: "لوحة التحكم", icon: "◈", exact: true },
-  { href: "/admin/courses", label: "الكورسات", icon: "▤" },
+  { href: "/admin/courses", label: "قسم الكورسات", icon: "▤" },
   { href: "/admin/users", label: "المستخدمون", icon: "◍" },
   { href: "/admin/payments", label: "الدفعات", icon: "◈" },
   { href: "/admin/reviews", label: "التقييمات", icon: "★" },

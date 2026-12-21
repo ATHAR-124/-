@@ -4,13 +4,14 @@
 
 @layer base {
   :root {
-    --background: 220 24% 4%;
-    --foreground: 210 20% 96%;
-    --card: 220 18% 8%;
-    --border: 220 12% 18%;
-    --accent: 45 90% 58%;
-    --muted: 220 14% 12%;
-    --muted-foreground: 220 10% 66%;
+    color-scheme: dark;
+    --background: 222 28% 4%;
+    --foreground: 40 22% 96%;
+    --card: 222 22% 7%;
+    --border: 222 16% 17%;
+    --accent: 43 74% 55%;
+    --muted: 222 16% 12%;
+    --muted-foreground: 220 12% 68%;
     --surface: 12 15 20;
   }
 
@@ -18,15 +19,39 @@
     -webkit-text-size-adjust: 100%;
     box-sizing: border-box;
     background-color: #050608;
+    scroll-behavior: smooth;
   }
 
   body {
-    font-family: "Tajawal", system-ui, sans-serif;
-    line-height: 1.6;
+    min-height: 100vh;
+    font-family: "Tajawal", "Inter", system-ui, sans-serif;
+    line-height: 1.65;
     background-color: transparent;
     color: hsl(var(--foreground));
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
+  ::selection {
+    background: rgba(212, 173, 69, 0.28);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07090d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252b36;
+    border-radius: 999px;
+    border: 2px solid #07090d;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8a672a;
+  }
 }
 
 /* Shared page background — fades in gradually with transparency on every route. */
@@ -67,46 +92,112 @@
   .bg-white\/80 {
     background-color: rgb(12 15 20 / 0.8) !important;
   }
+
+  .text-gold-gradient {
+    background-image: linear-gradient(180deg, #f6efd6 0%, #d4ad45 55%, #a57e2a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to left, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .hairline-gold {
+    background: linear-gradient(90deg, transparent, rgba(212, 173, 69, 0.55), transparent);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #d4ad45;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 173, 69, 0.85));
+  }
+
   .btn-primary {
-    background-color: #d4ad45;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(246, 239, 214, 0.35);
+    background-image: linear-gradient(180deg, #ecdca8 0%, #d4ad45 55%, #c2952f 100%);
     color: #0b0d10;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.75rem;
-    font-weight: 700;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.4;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    box-shadow: 0 10px 24px -12px rgba(212, 173, 69, 0.55);
+    box-shadow:
+      0 14px 30px -14px rgba(212, 173, 69, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
 
   .btn-primary:hover {
-    background-color: #ecdca8;
     transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow:
+      0 18px 36px -14px rgba(212, 173, 69, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
   }
 
   .btn-secondary {
-    background-color: rgba(18, 22, 28, 0.82);
-    color: hsl(var(--foreground));
-    border: 1px solid #4a3617;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(212, 173, 69, 0.28);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #f6efd6;
+    font-family: inherit;
     font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
 
   .btn-secondary:hover {
-    background-color: #1d170c;
+    background-color: rgba(212, 173, 69, 0.08);
+    border-color: rgba(212, 173, 69, 0.5);
     transform: translateY(-2px);
   }
 
   input,
   textarea,
   select {
-    font-family: "Tajawal", system-ui, sans-serif;
+    font-family: "Tajawal", "Inter", system-ui, sans-serif;
     border-radius: 0.75rem;
     border: 1px solid #2a303a;
     background-color: rgba(12, 15, 20, 0.9);
@@ -114,13 +205,32 @@
     padding: 0.75rem 1rem;
     font-size: 0.95rem;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7385;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: rgba(212, 173, 69, 0.65);
+    box-shadow: 0 0 0 3px rgba(212, 173, 69, 0.14);
+  }
+
+  select option {
+    background-color: #0c0f14;
+    color: #e7ebf1;
   }
 
   .card {
-    background-color: hsl(var(--card) / 0.85);
-    border: 1px solid #2a303a;
-    border-radius: 1rem;
+    background-image: linear-gradient(180deg, rgba(22, 26, 34, 0.85), rgba(12, 15, 20, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 1.25rem;
     padding: 1.5rem;
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
   }
 
   .card-3d {
@@ -135,10 +245,22 @@
   }
 
   button:focus-visible,
+  a:focus-visible,
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
     outline: 2px solid #d4ad45;
     outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,28 +1,27 @@
 import "./global.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
-import GlobalBrandBar from "@/components/ui/GlobalBrandBar";
+import SiteNav from "@/components/ui/SiteNav";
 import PageBackground from "@/components/ui/PageBackground";
 
 export const metadata: Metadata = {
-  title: "أثر | منصة كورسات عملية",
-  description: "منصة كورسات عملية مسجّلة لمهارات الحياة اليومية وتطوير الذات",
+  title: {
+    default: "أثر | منصة تعلم عملية",
+    template: "%s | أثر",
+  },
+  description:
+    "منصة أثر للتعلّم العملي — كورسات مسجّلة وأقسام متنامية لمهارات الحياة اليومية وتطوير الذات — بالعربي، بخطوات واضحة، وبسعر عادل.",
+  applicationName: "أثر",
   icons: {
     icon: "/logo.jpg",
     apple: "/logo.jpg",
   },
 };
 
-// Typography system grounded in Athar's subject: practical self-development
-// for ages 5-40, Arabic primary with English support
-const fontFamily = {
-  // Geometric Arabic/English type family - distinctive, not default
-  sans: [
-    '"Tajawal"', // Arabic - distinctive, not Segoe UI default
-    '"Inter"', // English fallback
-    "system-ui",
-    "sans-serif",
-  ],
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#07090d",
 };
 
 export default function RootLayout({
@@ -32,12 +31,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
-      <body className={`
-        ${fontFamily.sans.join(" ")} rtl:text-right rtl:direction-rtl antialiased
-        text-foreground
-      `}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-[#050608] font-sans text-ink-900 antialiased">
         <PageBackground />
-        <GlobalBrandBar />
+        <SiteNav />
         {children}
       </body>
     </html>

@@ -8,7 +8,18 @@ export type IconName =
   | "login"
   | "register"
   | "chevron"
-  | "spark";
+  | "spark"
+  | "star"
+  | "clock"
+  | "play"
+  | "check"
+  | "file"
+  | "exam"
+  | "shield"
+  | "layers"
+  | "globe"
+  | "search"
+  | "arrow";
 
 const paths: Record<IconName, ReactNode> = {
   admin: (
@@ -51,6 +62,53 @@ const paths: Record<IconName, ReactNode> = {
   spark: (
     <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
   ),
+  star: (
+    <path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6 6.9 19.3l1-5.7-4.1-4 5.7-.8L12 3.6z" />
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  play: <path d="M8 5.5v13l11-6.5-11-6.5z" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7" />,
+  file: (
+    <>
+      <path d="M7 3h7l5 5v13H7V3z" />
+      <path d="M14 3v5h5" />
+    </>
+  ),
+  exam: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="3" />
+      <path d="M9 4h6v3H9z" />
+      <path d="M9 13l2 2 4-4" />
+    </>
+  ),
+  shield: (
+    <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" />
+  ),
+  layers: (
+    <>
+      <path d="M12 4l9 5-9 5-9-5 9-5z" />
+      <path d="M3 13l9 5 9-5" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17" />
+      <path d="M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5z" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M20 20l-4.2-4.2" />
+    </>
+  ),
+  arrow: <path d="M19 12H5M11 6l-6 6 6 6" />,
 };
 
 export default function Icon({

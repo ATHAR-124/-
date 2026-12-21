@@ -14,7 +14,12 @@ function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  // Only allow internal paths, never an external redirect.
+  const rawCallbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  const callbackUrl =
+    rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
+      ? rawCallbackUrl
+      : "/dashboard";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,25 +47,29 @@ function LoginForm() {
   };
 
   return (
-    <main className="min-h-screen bg-sand-50 flex items-center justify-center rtl">
-      <div className="w-full max-w-md px-4 py-8">
-        <div className="bg-white rounded-2xl shadow-card p-8">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_35%,black,transparent)]" />
+        <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl" />
+      </div>
+
+      <div className="relative w-full max-w-md">
+        <div className="rounded-[1.75rem] border border-white/[0.08] bg-[#0b0e13]/85 p-7 shadow-card backdrop-blur-xl md:p-8">
           <div className="mb-6 flex justify-center">
-            <BrandLogo size={48} wordmarkClassName="text-2xl font-extrabold text-ink-900" />
+            <BrandLogo size={52} wordmarkClassName="text-2xl font-extrabold text-ink-900" />
           </div>
-          <h1 className="text-2xl font-bold text-ink-900 mb-6 text-center">
-            دخول إلى أثر
-          </h1>
+          <h1 className="text-center text-2xl font-extrabold text-ink-900">دخول إلى أثر</h1>
+          <p className="mt-1.5 text-center text-sm text-ink-500">كمّل تعلّمك من حيث توقفت</p>
 
           {error && (
-            <div className="bg-danger/10 text-danger rounded-lg p-3 mb-6 text-sm">
+            <div className="mt-5 rounded-xl border border-danger/25 bg-danger/10 p-3 text-center text-sm text-danger">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4 text-right">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-ink-600 mb-1">
+              <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink-600">
                 البريد الإلكتروني
               </label>
               <input
@@ -68,14 +77,15 @@ function LoginForm() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                className="w-full"
                 placeholder="you@example.com"
+                dir="ltr"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-ink-600 mb-1">
+              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink-600">
                 كلمة المرور
               </label>
               <input
@@ -83,8 +93,9 @@ function LoginForm() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                className="w-full"
                 placeholder="••••••••"
+                dir="ltr"
                 required
               />
             </div>
@@ -92,22 +103,27 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-6 py-3 bg-brand-500 text-[#0b0d10] font-medium rounded-lg hover:bg-brand-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "جاري الدخول..." : "دخول"}
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-white/10">
+          <div className="mt-6 border-t border-white/[0.07] pt-5">
             <p className="text-center text-sm text-ink-500">
               ليس لديك حساب؟{" "}
-              <Link href="/register" className="text-brand-600 hover:text-brand-700 font-medium">
+              <Link href="/register" className="font-semibold text-brand-400 hover:text-brand-300">
                 سجّل الآن
               </Link>
             </p>
           </div>
-
         </div>
+
+        <p className="mt-5 text-center">
+          <Link href="/" className="text-xs text-ink-400 transition hover:text-brand-400">
+            العودة إلى الصفحة الرئيسية
+          </Link>
+        </p>
       </div>
     </main>
   );
@@ -115,7 +131,11 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-sand-50 flex items-center justify-center">جارٍ التحميل...</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center text-ink-500">جارٍ التحميل...</div>
+      }
+    >
       <LoginForm />
     </Suspense>
   );

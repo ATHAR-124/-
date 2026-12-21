@@ -90,7 +90,7 @@ export default function SiteFooter() {
           <div>
             <BrandLogo size={48} wordmarkClassName="text-2xl font-extrabold text-ink-900" />
             <p className="mt-4 max-w-sm text-sm leading-7 text-ink-500">
-              منصة كورسات عملية مسجّلة لمهارات الحياة اليومية وتطوير الذات — تعلّم بخطوات واضحة واترك أثرًا حقيقيًا.
+              منصة أثر للتعلّم العملي — كورسات مسجّلة وأقسام متنامية، تعلّم بخطوات واضحة واترك أثرًا حقيقيًا.
             </p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-brand-200/25 bg-brand-500/[0.07] px-3 py-1.5 text-xs font-semibold text-brand-400">
               <Icon name="spark" className="h-3.5 w-3.5" />
@@ -101,8 +101,9 @@ export default function SiteFooter() {
           <div>
             <SectionHeading>روابط سريعة</SectionHeading>
             <ul className="space-y-1">
-              <FooterLink href="/courses" icon="book">تصفح الكورسات</FooterLink>
-              <FooterLink href="/login" icon="login">تسجيل الدخول</FooterLink>
+              <FooterLink href="/" icon="spark">الرئيسية</FooterLink>
+              <FooterLink href="/courses" icon="book">قسم الكورسات</FooterLink>
+              <FooterLink href="/dashboard" icon="play">لوحة التعلم</FooterLink>
               <FooterLink href="/register" icon="register">إنشاء حساب</FooterLink>
             </ul>
           </div>
@@ -120,7 +121,7 @@ export default function SiteFooter() {
             <div className="rounded-2xl border border-brand-200/20 bg-white/[0.03] p-4">
               <AdminPortalLink className="w-full justify-between px-3 py-2.5" />
               <p className="mt-3 text-xs leading-6 text-ink-500">
-                دخول فريق أثر لإدارة الكورسات والمحتوى والمدفوعات.
+                دخول فريق أثر لإدارة الأقسام والمحتوى والمدفوعات.
               </p>
             </div>
           </div>

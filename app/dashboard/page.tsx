@@ -3,23 +3,17 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
+import PageShell from "@/components/ui/PageShell";
+import Icon from "@/components/ui/Icons";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const session = await getCurrentSession();
 
-  if (!session?.user) {
-    redirect("/login");
-  }
-
-  if (session.user.role === "ADMIN" || session.user.role === "SUPER_ADMIN") {
-    redirect("/admin");
-  }
-
-  if (session.user.role === "INSTRUCTOR") {
-    redirect("/instructor");
-  }
+  if (!session?.user) redirect("/login");
+  if (session.user.role === "ADMIN" || session.user.role === "SUPER_ADMIN") redirect("/admin");
+  if (session.user.role === "INSTRUCTOR") redirect("/instructor");
 
   const enrollments = await prisma.enrollment.findMany({
     where: { userId: session.user.id },
@@ -36,82 +30,74 @@ export default async function DashboardPage() {
   });
 
   const active = enrollments.filter((e) => e.accessGranted);
+  const completedLessons = enrollments.reduce((sum, e) => sum + (e.progress?.completedLessons ?? 0), 0);
 
   return (
-    <main dir="rtl" className="min-h-screen bg-sand-50">
-      <div className="max-w-5xl mx-auto px-4 py-8">
-        <header className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-ink-900">لوحة التعلم</h1>
-            <p className="text-ink-500 mt-1">مرحباً، {session.user.name || "عضو"}</p>
-          </div>
-          <Link href="/courses" className="text-brand-600 hover:text-brand-700">
-            تصفح الكورسات
-          </Link>
-        </header>
+    <PageShell
+      eyebrow="مساحتك"
+      title="لوحة التعلم"
+      description={`مرحباً، ${session.user.name || "عضو"} — تابع كورساتك وتقدّمك من مكان واحد.`}
+      maxWidth="6xl"
+      action={
+        <Link
+          href="/courses"
+          className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-[#0b0d10] transition hover:bg-brand-600"
+        >
+          <Icon name="book" className="h-4 w-4" />
+          تصفح الكورسات
+        </Link>
+      }
+    >
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Stat label="إجمالي التسجيلات" value={enrollments.length} icon="book" />
+        <Stat label="كورسات متاحة للتعلّم" value={active.length} icon="play" />
+        <Stat label="دروس مكتملة" value={completedLessons} icon="check" />
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div className="bg-white rounded-xl shadow-card p-5">
-            <div className="text-3xl font-bold text-brand-600">{enrollments.length}</div>
-            <div className="text-ink-500 mt-1">إجمالي التسجيلات</div>
-          </div>
-          <div className="bg-white rounded-xl shadow-card p-5">
-            <div className="text-3xl font-bold text-brand-600">{active.length}</div>
-            <div className="text-ink-500 mt-1">كورسات متاحة للتعلّم</div>
-          </div>
-        </div>
+      <section className="rounded-2xl border border-white/10 bg-white/80 p-5 shadow-card md:p-6">
+        <h2 className="mb-5 text-xl font-bold text-ink-900">كورساتي</h2>
 
-        <div className="bg-white rounded-xl shadow-card p-6">
-          <h2 className="text-xl font-bold text-ink-900 mb-4">كورساتي</h2>
-
-          {enrollments.length === 0 ? (
-            <p className="text-ink-500 text-center py-8">
-              لم تسجل في أي كورس بعد.{" "}
-              <Link href="/courses" className="text-brand-600 hover:underline">
-                ابدأ من هنا
-              </Link>
-            </p>
-          ) : (
-            <div className="space-y-4">
-              {enrollments.map((enrollment) => (
+        {enrollments.length === 0 ? (
+          <div className="rounded-xl border border-white/10 bg-sand-50/60 px-6 py-12 text-center">
+            <p className="text-lg font-semibold text-ink-800">لم تسجّل في أي كورس بعد</p>
+            <p className="mt-2 text-sm text-ink-500">ابدأ بالتصفح واختار أول مهارة تعلّمها.</p>
+            <Link
+              href="/courses"
+              className="mt-5 inline-flex rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[#0b0d10] transition hover:bg-brand-600"
+            >
+              تصفح الكورسات
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {enrollments.map((enrollment) => {
+              const total = enrollment.course._count.lessons;
+              const done = enrollment.progress?.completedLessons ?? 0;
+              const percent = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+              return (
                 <div
                   key={enrollment.id}
-                  className="flex items-center justify-between gap-4 border-b border-white/10 last:border-b-0 pb-4 last:pb-0"
+                  className="flex flex-col gap-4 rounded-xl border border-white/10 bg-sand-50/50 p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div>
-                    <div className="font-semibold text-ink-900">
-                      {enrollment.course.title}
-                    </div>
-                    <div className="text-sm text-ink-500 mt-1">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-bold text-ink-900">{enrollment.course.title}</h3>
+                    <p className="mt-1 text-sm text-ink-500">
                       {enrollment.course.instructor.name || "مقدم"} •{" "}
                       {enrollment.course.language === "AR" ? "عربي" : "English"}
-                    </div>
-                    {enrollment.progress && enrollment.course._count.lessons > 0 && (
-                      <div className="mt-2 flex max-w-[240px] items-center gap-2">
+                    </p>
+                    {total > 0 ? (
+                      <div className="mt-3 flex max-w-[280px] items-center gap-3">
                         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                          <div
-                            className="h-full rounded-full bg-brand-500"
-                            style={{
-                              width: `${Math.min(
-                                100,
-                                Math.round(
-                                  (enrollment.progress.completedLessons /
-                                    enrollment.course._count.lessons) *
-                                    100,
-                                ),
-                              )}%`,
-                            }}
-                          />
+                          <div className="h-full rounded-full bg-brand-500" style={{ width: `${percent}%` }} />
                         </div>
                         <span className="text-[11px] text-ink-400">
-                          {enrollment.progress.completedLessons}/
-                          {enrollment.course._count.lessons}
+                          {done}/{total}
                         </span>
                       </div>
-                    )}
-                    <div className="text-sm mt-1">
+                    ) : null}
+                    <div className="mt-2 text-sm">
                       {enrollment.accessGranted ? (
-                        <span className="text-brand-600">الوصول متاح</span>
+                        <span className="text-success">الوصول متاح</span>
                       ) : (
                         <span className="text-warning">بانتظار تفعيل الوصول</span>
                       )}
@@ -121,25 +107,40 @@ export default async function DashboardPage() {
                     {enrollment.accessGranted ? (
                       <Link
                         href={`/dashboard/courses/${enrollment.course.slug}`}
-                        className="px-4 py-2 bg-brand-500 text-[#0b0d10] rounded-lg hover:bg-brand-600 text-sm"
+                        className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-[#0b0d10] transition hover:bg-brand-600"
                       >
+                        <Icon name="play" className="h-4 w-4" />
                         ابدأ التعلم
                       </Link>
                     ) : (
                       <Link
                         href={`/courses/${enrollment.course.slug}`}
-                        className="px-4 py-2 border border-brand-300 text-brand-600 rounded-lg hover:bg-brand-50 text-sm"
+                        className="inline-flex items-center rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-ink-700 transition hover:border-brand-300/40 hover:text-brand-400"
                       >
                         تفاصيل الكورس
                       </Link>
                     )}
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    </PageShell>
+  );
+}
+
+function Stat({ label, value, icon }: { label: string; value: number; icon: "book" | "play" | "check" }) {
+  return (
+    <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/80 p-5 shadow-card">
+      <div>
+        <div className="text-3xl font-extrabold text-brand-400">{value.toLocaleString("ar-EG")}</div>
+        <div className="mt-1 text-sm text-ink-500">{label}</div>
       </div>
-    </main>
+      <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/10 text-brand-400 ring-1 ring-brand-400/20">
+        <Icon name={icon} className="h-5 w-5" />
+      </span>
+    </div>
   );
 }

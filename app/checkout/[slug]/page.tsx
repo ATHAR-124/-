@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
+import PageShell from "@/components/ui/PageShell";
 import { createEnrollment, confirmManualPayment } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -32,15 +33,22 @@ export default async function CheckoutPage({
   const latestPayment = enrollment?.payments[0] ?? null;
 
   return (
-    <main dir="rtl" className="min-h-screen bg-sand-50">
-      <div className="max-w-3xl mx-auto px-4 py-8">
-        <Link href={`/courses/${course.slug}`} className="inline-block text-brand-600 hover:text-brand-700 mb-6">
+    <PageShell
+      eyebrow="خطوة واحدة"
+      title="تأكيد الاشتراك"
+      description={course.title}
+      maxWidth="5xl"
+      action={
+        <Link
+          href={`/courses/${course.slug}`}
+          className="inline-flex items-center rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-ink-600 transition hover:border-brand-300/40 hover:text-brand-400"
+        >
           ← الرجوع لصفحة الكورس
         </Link>
-
-        <div className="bg-white rounded-xl shadow-card p-6">
-          <h1 className="text-2xl font-bold text-ink-900 mb-2">تأكيد الاشتراك</h1>
-          <p className="text-ink-500 mb-6">{course.title} — {course.instructor.name || "مقدم"}</p>
+      }
+    >
+      <div className="rounded-2xl border border-white/10 bg-white/80 p-6 shadow-card">
+          <p className="text-ink-500 mb-6">المقدم: {course.instructor.name || "مقدم"}</p>
 
           <div className="border border-white/10 rounded-lg p-4 mb-6">
             <div className="flex items-center justify-between">
@@ -64,7 +72,7 @@ export default async function CheckoutPage({
               </Link>
             </div>
           ) : !enrollment ? (
-            <form action={createEnrollment.bind(null, course.id, course.slug, course.isFree, course.price)}>
+            <form action={createEnrollment.bind(null, course.id, course.slug)}>
               <button
                 type="submit"
                 className="w-full px-6 py-3 bg-brand-500 text-[#0b0d10] font-medium rounded-lg hover:bg-brand-600"
@@ -74,7 +82,7 @@ export default async function CheckoutPage({
             </form>
           ) : (
             <div className="space-y-4">
-              <div className="p-4 bg-sand-50 rounded-lg border border-white/10">
+              <div className="rounded-lg border border-white/10 bg-sand-50 p-4">
                 <p className="font-medium text-ink-900 mb-1">حالة الطلب</p>
                 <p className="text-sm text-ink-600">
                   الدفع:{" "}
@@ -92,7 +100,7 @@ export default async function CheckoutPage({
                 </p>
               ) : (
                 <>
-                  <div className="p-4 bg-brand-50 rounded-lg text-sm text-brand-700 space-y-2">
+                  <div className="space-y-2 rounded-lg border border-brand-200/30 bg-brand-500/[0.08] p-4 text-sm text-brand-400">
                     <p className="font-medium">تعليمات الدفع (يدوي)</p>
                     <p>حوّل المبلغ عبر فودافون كاش / إنستاباي ثم أرسل إثبات التحويل للأدمن.</p>
                     <p>بعد التأكيد اليدوي من الأدمن سيُفتح لك الوصول.</p>
@@ -107,7 +115,7 @@ export default async function CheckoutPage({
                         type="text"
                         name="proof"
                         placeholder="رابط صورة الإيصال أو رقم العملية"
-                        className="w-full px-4 py-3 border border-brand-300 rounded-lg mb-3 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="mb-3 w-full"
                       />
                       <button
                         type="submit"
@@ -121,8 +129,7 @@ export default async function CheckoutPage({
               )}
             </div>
           )}
-        </div>
       </div>
-    </main>
+    </PageShell>
   );
 }

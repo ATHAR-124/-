@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import PageShell from "@/components/ui/PageShell";
+import CourseCard from "@/components/courses/CourseCard";
+import Icon from "@/components/ui/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -9,176 +12,138 @@ export default async function CoursesPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const query = typeof params.q === "string" ? params.q : "";
+  const query = typeof params.q === "string" ? params.q.trim() : "";
   const typeFilter = typeof params.type === "string" ? params.type : "";
   const langFilter = typeof params.lang === "string" ? params.lang : "";
 
   const where: any = { status: "APPROVED" };
   if (query) {
-    where.OR = [
-      { title: { contains: query } },
-      { description: { contains: query } },
-    ];
+    where.OR = [{ title: { contains: query } }, { description: { contains: query } }];
   }
-  if (typeFilter === "free") {
-    where.isFree = true;
-  } else if (typeFilter === "paid") {
-    where.isFree = false;
-  }
-  if (langFilter) {
-    where.language = langFilter;
-  }
+  if (typeFilter === "free") where.isFree = true;
+  else if (typeFilter === "paid") where.isFree = false;
+  if (langFilter) where.language = langFilter;
 
   const courses = await prisma.course.findMany({
     where,
-    include: { instructor: true, _count: { select: { reviews: true } } },
+    include: {
+      instructor: { select: { name: true } },
+      _count: { select: { reviews: true, lessons: true } },
+      reviews: { select: { rating: true } },
+    },
     orderBy: { createdAt: "desc" },
   });
 
-  // Compute ratings
-  const coursesWithRatings = await Promise.all(
-    courses.map(async (course) => {
-      const reviews = await prisma.review.findMany({
-        where: { courseId: course.id },
-        select: { rating: true },
-      });
-      const avgRating = reviews.length
-        ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
-        : 0;
-      return { ...course, avgRating, reviewCount: reviews.length };
-    })
-  );
+  const items = courses.map((course) => {
+    const reviewCount = course._count.reviews;
+    const rating = reviewCount
+      ? course.reviews.reduce((acc, review) => acc + review.rating, 0) / reviewCount
+      : 0;
+    return {
+      title: course.title,
+      slug: course.slug,
+      coverImage: course.coverImage,
+      isFree: course.isFree,
+      price: course.price,
+      language: course.language,
+      instructorName: course.instructor.name,
+      rating,
+      reviewCount,
+      lessonCount: course._count.lessons,
+    };
+  });
+
+  const hasFilters = Boolean(query || typeFilter || langFilter);
 
   return (
-    <main dir="rtl" className="min-h-screen bg-sand-50">
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-ink-900 mb-6">تصفح الكورسات</h1>
-
-        {/* Filters */}
-        <form className="mb-8 p-4 bg-white rounded-xl shadow-card">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-ink-600 mb-1">بحث</label>
+    <PageShell
+      eyebrow="قسم الكورسات"
+      title="تصفح الكورسات"
+      description="كورسات مسجلة عملية — اختار اللي يناسب هدفك وابدأ بخطوة واضحة."
+    >
+      <form className="relative mb-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.015] p-4 md:p-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-semibold text-ink-400">بحث</span>
+            <div className="relative">
+              <Icon
+                name="search"
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+              />
               <input
                 type="text"
                 name="q"
                 defaultValue={query}
-                placeholder="بحث عن كورس..."
-                className="w-full px-3 py-2 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                placeholder="ابحث باسم الكورس..."
+                className="w-full pr-10"
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium text-ink-600 mb-1">النوع</label>
-              <select
-                name="type"
-                defaultValue={typeFilter}
-                className="w-full px-3 py-2 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-semibold text-ink-400">النوع</span>
+            <select name="type" defaultValue={typeFilter} className="w-full">
+              <option value="">الكل</option>
+              <option value="free">مجاني</option>
+              <option value="paid">مدفوع</option>
+            </select>
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-semibold text-ink-400">اللغة</span>
+            <select name="lang" defaultValue={langFilter} className="w-full">
+              <option value="">الكل</option>
+              <option value="AR">عربي</option>
+              <option value="EN">English</option>
+            </select>
+          </label>
+          <div className="flex items-end gap-2">
+            <button type="submit" className="btn-primary w-full !px-4 !py-3 text-sm">
+              تطبيق
+            </button>
+            {hasFilters ? (
+              <Link
+                href="/courses"
+                className="inline-flex items-center rounded-xl border border-white/10 px-4 py-3 text-sm font-medium text-ink-500 transition hover:border-brand-400/40 hover:text-brand-300"
               >
-                <option value="">الكل</option>
-                <option value="free">مجاني</option>
-                <option value="paid">مدفوع</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-ink-600 mb-1">اللغة</label>
-              <select
-                name="lang"
-                defaultValue={langFilter}
-                className="w-full px-3 py-2 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
-              >
-                <option value="">الكل</option>
-                <option value="AR">عربي</option>
-                <option value="EN">English</option>
-              </select>
-            </div>
-            <div className="flex items-end">
-              <button
-                type="submit"
-                className="w-full px-4 py-2 bg-brand-500 text-[#0b0d10] font-medium rounded-lg hover:bg-brand-600 transition-colors"
-              >
-                بحث/فلاتر
-              </button>
-            </div>
+                مسح
+              </Link>
+            ) : null}
           </div>
-        </form>
-
-        {/* Courses grid */}
-        {coursesWithRatings.length === 0 ? (
-          <div className="text-center py-12 text-ink-500">
-            لا توجد كورسات مطابقة
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {coursesWithRatings.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        )}
-
-        {/* Stats footer */}
-        <div className="mt-8 text-center text-sm text-ink-500">
-          عدد الكورسات: {coursesWithRatings.length}
         </div>
-      </div>
-    </main>
-  );
-}
+      </form>
 
-interface CourseCardProps {
-  course: {
-    id: string;
-    title: string;
-    slug: string;
-    coverImage: string | null;
-    isFree: boolean;
-    price: number;
-    language: string;
-    instructor: { name: string | null };
-    _count: { reviews: number };
-    avgRating: number;
-    reviewCount: number;
-  };
-}
-
-function CourseCard({ course }: CourseCardProps) {
-  return (
-    <Link
-      href={`/courses/${course.slug}`}
-      className="group bg-white rounded-lg shadow-card p-4 hover:shadow-xl transition-shadow block"
-    >
-      <div className="relative h-48 mb-4">
-        {course.coverImage ? (
-          <img
-            src={course.coverImage}
-            alt={course.title}
-            width={300}
-            height={200}
-            className="object-cover rounded-t-lg w-full h-full"
-          />
-        ) : (
-          <div className="w-full h-full bg-brand-100 rounded-t-lg flex items-center justify-center">
-            <span className="text-brand-500 text-2xl font-bold">🎓</span>
-          </div>
-        )}
-        {course.isFree && (
-          <span className="absolute top-2 left-2 bg-brand-500 text-[#0a0c10] text-xs font-bold px-2 py-1 rounded">
-            مجاني
-          </span>
-        )}
-      </div>
-      <h3 className="text-xl font-medium text-ink-900 line-clamp-2">{course.title}</h3>
-      <div className="flex items-center justify-between mt-3">
-        <span className="text-sm text-brand-500">{course.instructor.name || "مقدم"}</span>
-        <span className="text-brand-600 font-medium">
-          {course.isFree ? "مجاني" : `${course.price} جنيه`}
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-ink-500">
+          <Icon name="layers" className="h-3.5 w-3.5 text-brand-400" />
+          {items.length.toLocaleString("ar-EG")} كورس
+          {hasFilters ? " مطابق" : " متاح"}
         </span>
+        {hasFilters ? (
+          <Link href="/courses" className="text-xs font-medium text-brand-400 transition hover:text-brand-300">
+            عرض كل الكورسات
+          </Link>
+        ) : null}
       </div>
-      <div className="flex items-center mt-2 text-sm text-ink-500">
-        <span>⭐ {course.avgRating.toFixed(1)}</span>
-        <span className="mr-2">({course.reviewCount} مراجعة)</span>
-        <span className="mr-2">•</span>
-        <span>{course.language === "AR" ? "عربي" : "English"}</span>
-      </div>
-    </Link>
+
+      {items.length === 0 ? (
+        <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.015] px-6 py-16 text-center">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-500/10 text-brand-400 ring-1 ring-brand-400/20">
+            <Icon name="book" className="h-6 w-6" />
+          </span>
+          <p className="mt-5 text-lg font-bold text-ink-800">لا توجد كورسات مطابقة</p>
+          <p className="mt-2 text-sm text-ink-500">جرّب تغيّر البحث أو امسح الفلاتر.</p>
+          {hasFilters ? (
+            <Link href="/courses" className="btn-secondary mt-6 !px-5 !py-2.5 text-sm">
+              عرض كل الكورسات
+            </Link>
+          ) : null}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((course) => (
+            <CourseCard key={course.slug} course={course} />
+          ))}
+        </div>
+      )}
+    </PageShell>
   );
 }

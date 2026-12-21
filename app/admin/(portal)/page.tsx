@@ -38,7 +38,7 @@ export default async function AdminDashboard() {
       <header>
         <h1 className="text-2xl font-bold text-ink-900 md:text-3xl">لوحة التحكم</h1>
         <p className="mt-1 text-sm text-ink-500">
-          مرحباً، {admin.name || admin.email} — نظرة عامة على المنصة
+          مرحباً، {admin.name || admin.email} — نظرة عامة على كل أقسام المنصة
         </p>
       </header>
 
@@ -68,7 +68,7 @@ export default async function AdminDashboard() {
         <h2 className="mb-4 text-sm font-semibold text-ink-500">وصول سريع</h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
-            { href: "/admin/courses", label: "إدارة الكورسات", icon: "▤" },
+            { href: "/admin/courses", label: "إدارة قسم الكورسات", icon: "▤" },
             { href: "/admin/users", label: "إدارة المستخدمين", icon: "◍" },
             { href: "/admin/payments", label: "مراجعة الدفعات", icon: "◈" },
             { href: "/admin/reviews", label: "التقييمات", icon: "★" },

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
+import Icon from "@/components/ui/Icons";
 import { getCsrfToken } from "@/lib/client-csrf";
 
 export default function RegisterPage() {
@@ -41,25 +42,29 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-sand-50 flex items-center justify-center rtl">
-      <div className="w-full max-w-md px-4 py-8">
-        <div className="bg-white rounded-2xl shadow-card p-8">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_35%,black,transparent)]" />
+        <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl" />
+      </div>
+
+      <div className="relative w-full max-w-md">
+        <div className="rounded-[1.75rem] border border-white/[0.08] bg-[#0b0e13]/85 p-7 shadow-card backdrop-blur-xl md:p-8">
           <div className="mb-6 flex justify-center">
-            <BrandLogo size={48} wordmarkClassName="text-2xl font-extrabold text-ink-900" />
+            <BrandLogo size={52} wordmarkClassName="text-2xl font-extrabold text-ink-900" />
           </div>
-          <h1 className="text-2xl font-bold text-ink-900 mb-6 text-center">
-            إنشاء حساب
-          </h1>
+          <h1 className="text-center text-2xl font-extrabold text-ink-900">إنشاء حساب</h1>
+          <p className="mt-1.5 text-center text-sm text-ink-500">ابدأ التعلّم مجانًا في دقيقة</p>
 
           {error && (
-            <div className="bg-danger/10 text-danger rounded-lg p-3 mb-6 text-sm">
+            <div className="mt-5 rounded-xl border border-danger/25 bg-danger/10 p-3 text-center text-sm text-danger">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4 text-right">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-ink-600 mb-1">
+              <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink-600">
                 الاسم
               </label>
               <input
@@ -67,14 +72,14 @@ export default function RegisterPage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                className="w-full"
                 placeholder="اسمك الكامل"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-ink-600 mb-1">
+              <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink-600">
                 البريد الإلكتروني
               </label>
               <input
@@ -82,14 +87,15 @@ export default function RegisterPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                className="w-full"
                 placeholder="you@example.com"
+                dir="ltr"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-ink-600 mb-1">
+              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink-600">
                 كلمة المرور
               </label>
               <input
@@ -97,36 +103,44 @@ export default function RegisterPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                className="w-full"
                 placeholder="••••••••"
+                dir="ltr"
                 minLength={6}
                 required
               />
-              <p className="text-xs text-ink-400 mt-1">6 أحرف على الأقل</p>
+              <p className="mt-1.5 text-xs text-ink-400">6 أحرف على الأقل</p>
             </div>
 
-            <p className="rounded-lg border border-brand-200/40 bg-brand-500/10 p-3 text-xs text-brand-600">
+            <p className="flex items-start gap-2 rounded-xl border border-brand-200/25 bg-brand-500/10 p-3 text-xs leading-6 text-brand-600">
+              <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
               يُنشأ الحساب كعضو. ترقية المدرب تتم بعد مراجعة الإدارة.
             </p>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-6 py-3 bg-brand-500 text-[#0b0d10] font-medium rounded-lg hover:bg-brand-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "جاري إنشاء الحساب..." : "إنشاء حساب"}
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-white/10">
+          <div className="mt-6 border-t border-white/[0.07] pt-5">
             <p className="text-center text-sm text-ink-500">
               لديك حساب بالفعل؟{" "}
-              <Link href="/login" className="text-brand-600 hover:text-brand-700 font-medium">
+              <Link href="/login" className="font-semibold text-brand-400 hover:text-brand-300">
                 سجّل الدخول
               </Link>
             </p>
           </div>
         </div>
+
+        <p className="mt-5 text-center">
+          <Link href="/" className="text-xs text-ink-400 transition hover:text-brand-400">
+            العودة إلى الصفحة الرئيسية
+          </Link>
+        </p>
       </div>
     </main>
   );

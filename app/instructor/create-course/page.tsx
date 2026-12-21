@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { getCsrfToken } from "@/lib/client-csrf";
 
 export default function CreateCoursePage() {
   const router = useRouter();
@@ -43,9 +44,10 @@ export default function CreateCoursePage() {
         order: i + 1,
       }));
 
+      const csrfToken = await getCsrfToken();
       const response = await fetch("/api/courses/create", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
         body: JSON.stringify({
           title: form.title,
           description: form.description,
@@ -63,7 +65,7 @@ export default function CreateCoursePage() {
       }
 
       const course = await response.json();
-      router.push(`/instructor/courses/${course.slug}`);
+      router.push(`/instructor/courses/${course.id}`);
     } catch (err: any) {
       setError(err.message || "حدث خطأ");
     } finally {
