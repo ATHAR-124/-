@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isIosDevice, isStandalone, shouldShowInstallHint } from "../lib/pwa.ts";
+import { isIosDevice, isStandalone, safeStorageGet, safeStorageSet, shouldShowInstallHint } from "../lib/pwa.ts";
 
 test("isIosDevice detects iPhone and iPad user agents", () => {
   assert.equal(isIosDevice("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"), true);
@@ -21,4 +21,25 @@ test("shouldShowInstallHint hides when installed or dismissed", () => {
   assert.equal(shouldShowInstallHint({ isIos: false, standalone: true, dismissed: false }), false);
   assert.equal(shouldShowInstallHint({ isIos: true, standalone: false, dismissed: true }), false);
   assert.equal(shouldShowInstallHint({ isIos: true, standalone: false, dismissed: false }), true);
+});
+
+test("safeStorageGet tolerates blocked storage", () => {
+  const blocked = {
+    getItem() {
+      throw new Error("SecurityError");
+    },
+  };
+  assert.equal(safeStorageGet(blocked, "k"), null);
+  assert.equal(safeStorageGet(null, "k"), null);
+  assert.equal(safeStorageGet({ getItem: () => "1" }, "k"), "1");
+});
+
+test("safeStorageSet never throws", () => {
+  const blocked = {
+    setItem() {
+      throw new Error("QuotaExceededError");
+    },
+  };
+  assert.doesNotThrow(() => safeStorageSet(blocked, "k", "1"));
+  assert.doesNotThrow(() => safeStorageSet(null, "k", "1"));
 });

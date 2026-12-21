@@ -1,11 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isIosDevice, isStandalone, shouldShowInstallHint } from "@/lib/pwa";
+import { isIosDevice, isStandalone, safeStorageGet, safeStorageSet, shouldShowInstallHint } from "@/lib/pwa";
 
 type BeforeInstallPromptEvent = Event & { prompt: () => Promise<void> };
 
 const DISMISS_KEY = "athar-install-dismissed";
+
+function getStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 export default function InstallPrompt() {
   const [isIos, setIsIos] = useState(false);
@@ -14,7 +22,7 @@ export default function InstallPrompt() {
   const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    setDismissed(localStorage.getItem(DISMISS_KEY) === "1");
+    setDismissed(safeStorageGet(getStorage(), DISMISS_KEY) === "1");
     setIsIos(isIosDevice(navigator.userAgent));
     setStandalone(
       isStandalone(
@@ -31,7 +39,7 @@ export default function InstallPrompt() {
   }, []);
 
   const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, "1");
+    safeStorageSet(getStorage(), DISMISS_KEY, "1");
     setDismissed(true);
   };
 

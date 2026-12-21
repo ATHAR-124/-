@@ -17,6 +17,7 @@ self.addEventListener("activate", (event) => {
 
 function isCacheableAsset(url, request) {
   if (request.method !== "GET") return false;
+  if (request.headers.has("range")) return false;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return false;
   return (
     url.pathname.startsWith("/_next/static/") ||
@@ -41,7 +42,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(request).then((cached) => {
       const network = fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && response.status !== 206) {
             const copy = response.clone();
             caches.open(CACHE).then((cache) => cache.put(request, copy));
           }
