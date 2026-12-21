@@ -14,7 +14,12 @@ export const metadata: Metadata = {
   applicationName: "أثر",
   icons: {
     icon: "/logo.jpg",
-    apple: "/logo.jpg",
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "أثر",
+    statusBarStyle: "black-translucent",
   },
 };
 
