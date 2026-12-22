@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AdminPortalLink from "./AdminPortalLink";
 import BrandLogo from "./BrandLogo";
+import Icon, { type IconName } from "./Icons";
 
-const links = [
-  { href: "/", label: "الرئيسية", exact: true },
-  { href: "/courses", label: "الكورسات" },
-  { href: "/dashboard", label: "لوحتي" },
-  { href: "/support", label: "الدعم" },
+const links: { href: string; label: string; icon: IconName; exact?: boolean }[] = [
+  { href: "/", label: "الرئيسية", icon: "spark", exact: true },
+  { href: "/courses", label: "الكورسات", icon: "book" },
+  { href: "/dashboard", label: "لوحتي", icon: "play" },
+  { href: "/support", label: "الدعم", icon: "mail" },
 ];
 
 export default function SiteNav() {
@@ -32,12 +33,13 @@ export default function SiteNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${
                   active
                     ? "bg-brand-500/15 text-brand-300 shadow-[inset_0_0_0_1px_rgba(212,173,69,0.25)]"
                     : "text-ink-500 hover:text-ink-800"
                 }`}
               >
+                <Icon name={link.icon} className="h-3.5 w-3.5" />
                 {link.label}
               </Link>
             );
@@ -65,12 +67,13 @@ export default function SiteNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
                   active
                     ? "bg-brand-500/15 text-brand-300 ring-1 ring-brand-400/25"
                     : "text-ink-500 hover:text-ink-800"
                 }`}
               >
+                <Icon name={link.icon} className="h-3.5 w-3.5" />
                 {link.label}
               </Link>
             );
