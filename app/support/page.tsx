@@ -6,6 +6,7 @@ import PageShell from "@/components/ui/PageShell";
 import CsrfField from "@/components/ui/CsrfField";
 import Badge from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
+import ScreenshotField from "@/components/support/ScreenshotField";
 import { createTicket } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -84,10 +85,10 @@ export default async function SupportPage({
           <textarea name="description" required rows={5} minLength={10} maxLength={4000} className="w-full" placeholder="اشرح المشكلة بالتفصيل..." />
         </label>
 
-        <label className="block text-sm">
-          <span className="mb-1 block text-ink-600">صورة اختيارية (PNG / JPG / WebP حتى 5MB)</span>
-          <input name="screenshot" type="file" accept="image/png,image/jpeg,image/webp" className="w-full" />
-        </label>
+        <div className="text-sm">
+          <span className="mb-1.5 block text-ink-600">صورة اختيارية</span>
+          <ScreenshotField />
+        </div>
 
         <button className="btn-primary">إرسال التذكرة</button>
       </form>

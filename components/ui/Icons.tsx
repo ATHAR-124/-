@@ -27,7 +27,8 @@ export type IconName =
   | "settings"
   | "logout"
   | "menu"
-  | "install";
+  | "install"
+  | "image";
 
 const paths: Record<IconName, ReactNode> = {
   admin: (
@@ -164,6 +165,13 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M12 3v11" />
       <path d="M8 10l4 4 4-4" />
       <path d="M5 19h14" />
+    </>
+  ),
+  image: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+      <circle cx="9" cy="10" r="1.8" />
+      <path d="M4.5 17l4.6-4.6a2 2 0 012.8 0L20 20" />
     </>
   ),
 };
