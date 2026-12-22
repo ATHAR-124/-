@@ -54,7 +54,7 @@ export default async function DashboardPage() {
         <Stat label="دروس مكتملة" value={completedLessons} icon="check" />
       </div>
 
-      <section className="rounded-2xl border border-white/10 bg-white/80 p-5 shadow-card md:p-6">
+      <section className="surface p-5 md:p-6">
         <h2 className="mb-5 text-xl font-bold text-ink-900">كورساتي</h2>
 
         {enrollments.length === 0 ? (
@@ -133,7 +133,7 @@ export default async function DashboardPage() {
 
 function Stat({ label, value, icon }: { label: string; value: number; icon: "book" | "play" | "check" }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/80 p-5 shadow-card">
+    <div className="surface flex items-center justify-between p-5">
       <div>
         <div className="text-3xl font-extrabold text-brand-400">{value.toLocaleString("ar-EG")}</div>
         <div className="mt-1 text-sm text-ink-500">{label}</div>

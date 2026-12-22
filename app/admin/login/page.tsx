@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-white/10 bg-white p-6 shadow-card md:p-8"
+          className="surface space-y-5 p-6 md:p-8"
         >
           <div>
             <label htmlFor="admin-email" className="mb-1 block text-sm font-semibold text-ink-700">
@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-lg border border-brand-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              className="w-full"
               placeholder="admin@example.com"
             />
           </div>
@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-lg border border-brand-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              className="w-full"
               placeholder="••••••••••••"
             />
           </div>

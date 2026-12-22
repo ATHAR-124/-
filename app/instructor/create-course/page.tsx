@@ -76,7 +76,7 @@ export default function CreateCoursePage() {
   return (
     <main dir="rtl" className="min-h-screen bg-sand-50">
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <Link href="/instructor" className="inline-block text-brand-600 hover:text-brand-700 mb-6">
+        <Link href="/instructor" className="inline-block text-brand-400 hover:text-brand-300 mb-6">
           ← رجوع للوحة المدرب
         </Link>
 
@@ -88,7 +88,7 @@ export default function CreateCoursePage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-card p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="surface p-6 space-y-6">
           {/* Basic info */}
           <div className="space-y-4">
             <h2 className="text-xl font-semibold text-ink-900">المعلومات الأساسية</h2>

@@ -47,7 +47,7 @@ export default async function CheckoutPage({
         </Link>
       }
     >
-      <div className="rounded-2xl border border-white/10 bg-white/80 p-6 shadow-card">
+      <div className="surface p-6">
           <p className="text-ink-500 mb-6">المقدم: {course.instructor.name || "مقدم"}</p>
 
           <div className="border border-white/10 rounded-lg p-4 mb-6">

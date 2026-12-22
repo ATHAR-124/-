@@ -49,22 +49,22 @@ export default async function InstructorDashboard() {
       }
     >
       <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-white/80 p-6 shadow-card">
+        <div className="surface p-6">
           <div className="text-3xl font-extrabold text-brand-400">{stats._count._all.toLocaleString("ar-EG")}</div>
           <div className="mt-1 text-sm text-ink-500">كورسات</div>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/80 p-6 shadow-card">
+        <div className="surface p-6">
           <div className="text-3xl font-extrabold text-brand-400">{totalEnrollments.toLocaleString("ar-EG")}</div>
           <div className="mt-1 text-sm text-ink-500">تسجيلات</div>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/80 p-6 shadow-card">
+        <div className="surface p-6">
           <div className="text-3xl font-extrabold text-brand-400">{totalReviews.toLocaleString("ar-EG")}</div>
           <div className="mt-1 text-sm text-ink-500">تقييمات</div>
         </div>
       </div>
 
       {/* Courses list */}
-      <div className="rounded-2xl border border-white/10 bg-white/80 p-6 shadow-card">
+      <div className="surface p-6">
         <h2 className="mb-4 text-xl font-bold text-ink-900">كورساتي</h2>
 
         {courses.length === 0 ? (

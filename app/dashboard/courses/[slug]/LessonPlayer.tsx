@@ -74,7 +74,7 @@ export default function LessonPlayer({
 
   if (!active) {
     return (
-      <section className="rounded-xl border border-white/10 bg-white p-6 shadow-card">
+      <section className="surface p-6">
         <p className="text-ink-500">لا توجد دروس بعد.</p>
       </section>
     );
@@ -83,7 +83,7 @@ export default function LessonPlayer({
   const activeCompleted = completed.has(active.id);
 
   return (
-    <section className="overflow-hidden rounded-xl border border-white/10 bg-white shadow-card">
+      <section className="surface overflow-hidden">
       <div className="border-b border-white/10 p-5">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="font-semibold text-ink-800">تقدّمك في الكورس</span>

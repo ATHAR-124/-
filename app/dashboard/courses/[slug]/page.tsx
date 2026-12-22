@@ -48,7 +48,7 @@ export default async function DashboardCoursePage({
   if (!hasAccess) {
     return (
       <main dir="rtl" className="min-h-screen bg-sand-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-xl shadow-card p-8 max-w-md text-center">
+        <div className="surface max-w-md p-8 text-center">
           <h1 className="text-2xl font-bold text-ink-900 mb-3">الوصول غير متاح</h1>
           <p className="text-ink-500 mb-6">
             ليس لديك وصول لهذا الكورس بعد. أكمل التسجيل أو انتظر تأكيد الدفع.
@@ -71,7 +71,7 @@ export default async function DashboardCoursePage({
   return (
     <main dir="rtl" className="min-h-screen bg-sand-50">
       <div className="max-w-5xl mx-auto px-4 py-8">
-        <Link href="/dashboard" className="inline-block text-brand-600 hover:text-brand-700 mb-6">
+        <Link href="/dashboard" className="inline-block text-brand-400 hover:text-brand-300 mb-6">
           ← لوحة التعلم
         </Link>
 
@@ -90,7 +90,7 @@ export default async function DashboardCoursePage({
             />
 
             {course.exam && (
-              <section className="bg-white rounded-xl shadow-card p-6">
+              <section className="surface p-6">
                 <h2 className="text-xl font-bold text-ink-900 mb-2">{course.exam.title}</h2>
                 <p className="text-ink-500 mb-4">عدد الأسئلة: {course.exam.questions.length}</p>
                 <div className="space-y-4">
@@ -108,7 +108,7 @@ export default async function DashboardCoursePage({
           </div>
 
           <aside className="space-y-6">
-            <section className="bg-white rounded-xl shadow-card p-6">
+            <section className="surface p-6">
               <h2 className="text-lg font-bold text-ink-900 mb-3">المواد</h2>
               {course.materials.length === 0 ? (
                 <p className="text-ink-500 text-sm">لا توجد مواد.</p>
@@ -130,7 +130,7 @@ export default async function DashboardCoursePage({
               )}
             </section>
 
-            <section className="bg-white rounded-xl shadow-card p-6">
+            <section className="surface p-6">
               <h2 className="text-lg font-bold text-ink-900 mb-3">التقدّم</h2>
               <div className="space-y-3 text-sm text-ink-600">
                 <div className="flex items-center justify-between">
