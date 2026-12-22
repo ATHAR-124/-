@@ -10,7 +10,6 @@ const AtharYabqaVideo = dynamic(() => import("./AtharYabqaVideo"), {
 });
 
 const highlights = [
-  { value: "5–40", label: "محتوى يناسب كل الأعمار" },
   { value: "AR / EN", label: "عربي وإنجليزي" },
   { value: "عملي", label: "مهارة تطبّقها فورًا" },
 ];
