@@ -225,12 +225,43 @@
     color: #e7ebf1;
   }
 
-  .card {
-    background-image: linear-gradient(180deg, rgba(22, 26, 34, 0.85), rgba(12, 15, 20, 0.9));
-    border: 1px solid rgba(255, 255, 255, 0.07);
+  .surface {
     border-radius: 1.25rem;
-    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background-image: linear-gradient(180deg, rgba(22, 26, 34, 0.85), rgba(12, 15, 20, 0.9));
     box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  }
+
+  .surface-muted {
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .surface-raised {
+    background-color: rgba(9, 11, 15, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: hsl(var(--foreground));
+  }
+
+  .muted-text {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: #98a2b3;
+  }
+
+  .card {
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background-image: linear-gradient(180deg, rgba(22, 26, 34, 0.85), rgba(12, 15, 20, 0.9));
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+    padding: 1.5rem;
   }
 
   .card-3d {
