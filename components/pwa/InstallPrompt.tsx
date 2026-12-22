@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isIosDevice, isStandalone, safeStorageGet, safeStorageSet, shouldShowInstallHint } from "@/lib/pwa";
+import { usePathname } from "next/navigation";
+import Icon from "@/components/ui/Icons";
+import {
+  isIosDevice,
+  isStandalone,
+  safeStorageGet,
+  safeStorageSet,
+  shouldShowInstallHint,
+  shouldShowInstallPromptOnPath,
+} from "@/lib/pwa";
 
 type BeforeInstallPromptEvent = Event & { prompt: () => Promise<void> };
 
@@ -16,6 +25,7 @@ function getStorage(): Storage | null {
 }
 
 export default function InstallPrompt() {
+  const pathname = usePathname();
   const [isIos, setIsIos] = useState(false);
   const [standalone, setStandalone] = useState(false);
   const [dismissed, setDismissed] = useState(true);
@@ -44,16 +54,24 @@ export default function InstallPrompt() {
   };
 
   const canShow = promptEvent || isIos;
+  if (!shouldShowInstallPromptOnPath(pathname)) return null;
   if (!canShow || !shouldShowInstallHint({ isIos, standalone, dismissed })) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-white/10 bg-[#0b0e13]/95 p-4 shadow-2xl backdrop-blur md:right-auto md:max-w-sm">
-      <p className="text-sm font-semibold text-ink-900">ثبّت تطبيق أثر</p>
-      <p className="mt-1 text-xs leading-6 text-ink-500">
-        {isIos
-          ? 'اضغط زر المشاركة في Safari ثم "إضافة إلى الشاشة الرئيسية".'
-          : "افتح أثر من شاشة جهازك بضغطة واحدة."}
-      </p>
+    <div className="surface fixed inset-x-3 bottom-3 z-50 p-4 md:right-auto md:max-w-sm">
+      <div className="flex items-start gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-brand-400">
+          <Icon name="install" className="h-4.5 w-4.5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-ink-900">ثبّت تطبيق أثر</p>
+          <p className="mt-1 text-xs leading-6 text-ink-500">
+            {isIos
+              ? 'اضغط زر المشاركة في Safari ثم "إضافة إلى الشاشة الرئيسية".'
+              : "افتح أثر من شاشة جهازك بضغطة واحدة."}
+          </p>
+        </div>
+      </div>
       <div className="mt-3 flex gap-2">
         {!isIos && promptEvent ? (
           <button type="button" className="btn-primary flex-1" onClick={() => promptEvent.prompt()}>
