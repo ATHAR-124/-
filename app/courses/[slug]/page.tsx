@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Icon, { type IconName } from "@/components/ui/Icons";
+import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -205,9 +206,7 @@ export default async function CoursePage({
             {/* Lessons */}
             <SectionCard icon="layers" title={`الدروس (${course.lessons.length})`}>
               {course.lessons.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-white/10 px-4 py-6 text-center text-sm text-ink-400">
-                  لا توجد دروس مضافة بعد.
-                </p>
+                <EmptyState compact title="لا توجد دروس مضافة بعد" icon="layers" />
               ) : (
                 <ol className="divide-y divide-white/[0.06]">
                   {course.lessons.map((lesson, index) => (
@@ -258,9 +257,7 @@ export default async function CoursePage({
             {/* Reviews */}
             <SectionCard icon="star" title={`التقييمات (${reviews.length})`}>
               {reviews.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-white/10 px-4 py-8 text-center text-sm text-ink-400">
-                  لا توجد تقييمات بعد
-                </p>
+                <EmptyState compact title="لا توجد تقييمات بعد" icon="star" />
               ) : (
                 <div className="space-y-5">
                   <div className="flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-4">

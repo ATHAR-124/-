@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import CsrfField from "@/components/ui/CsrfField";
+import Badge from "@/components/ui/Badge";
 import {
   createAdminAction,
   removeAdminAction,
@@ -89,9 +90,9 @@ export default function AdminManagement({
                     <td className="px-4 py-3 font-medium">{admin.name || "—"}</td>
                     <td className="px-4 py-3" dir="ltr">{admin.email}</td>
                     <td className="px-4 py-3">
-                      <span className={`rounded px-2 py-1 text-xs ${isSuper ? "bg-brand-500/15 text-brand-300" : admin.isActive ? "bg-success/15 text-success" : "bg-danger/15 text-danger"}`}>
+                      <Badge tone={isSuper ? "brand" : admin.isActive ? "success" : "danger"}>
                         {isSuper ? "مدير أعلى" : admin.isActive ? "نشط" : "موقوف"}
-                      </span>
+                      </Badge>
                       {admin.mustChangePassword && !isSuper && (
                         <span className="mr-2 text-xs text-warning">يطلب تغيير كلمة المرور</span>
                       )}

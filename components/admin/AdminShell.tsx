@@ -60,7 +60,7 @@ export default function AdminShell({
                 href={link.href}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
                   active
-                    ? "bg-brand-500/15 text-brand-200 ring-1 ring-brand-400/25"
+                    ? "bg-brand-500/15 text-brand-400 ring-1 ring-brand-400/25"
                     : "text-ink-500 hover:bg-white/5 hover:text-ink-800"
                 }`}
               >
@@ -78,7 +78,7 @@ export default function AdminShell({
           </div>
           <Link
             href="/"
-            className="mb-3 flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-ink-500 transition hover:bg-white/5 hover:text-brand-300"
+            className="mb-3 flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-ink-500 transition hover:bg-white/5 hover:text-brand-400"
           >
             <Icon name="arrow" className="h-3.5 w-3.5 rotate-180" />
             العودة للمنصة
@@ -113,7 +113,7 @@ export default function AdminShell({
                     href={link.href}
                     className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition ${
                       active
-                        ? "bg-brand-500/15 text-brand-300 ring-1 ring-brand-400/25"
+                        ? "bg-brand-500/15 text-brand-400 ring-1 ring-brand-400/25"
                         : "text-ink-500 hover:bg-white/5 hover:text-ink-800"
                     }`}
                   >

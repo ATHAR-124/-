@@ -5,6 +5,7 @@ import Link from "next/link";
 import { calculateProgress, canAccessCourseContent, getNextLesson } from "@/lib/learning-progress";
 import { prisma } from "@/lib/prisma";
 import LessonPlayer from "./LessonPlayer";
+import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -111,7 +112,7 @@ export default async function DashboardCoursePage({
             <section className="surface p-6">
               <h2 className="text-lg font-bold text-ink-900 mb-3">المواد</h2>
               {course.materials.length === 0 ? (
-                <p className="text-ink-500 text-sm">لا توجد مواد.</p>
+                <EmptyState compact title="لا توجد مواد" icon="file" />
               ) : (
                 <ul className="space-y-2">
                   {course.materials.map((m) => (

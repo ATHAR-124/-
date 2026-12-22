@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
+import Badge from "@/components/ui/Badge";
 import PageShell from "@/components/ui/PageShell";
 
 export const dynamic = "force-dynamic";
@@ -93,21 +94,15 @@ export default async function InstructorDashboard() {
                   <tr key={course.id} className="border-b border-white/10 last:border-b-0">
                     <td className="px-4 py-3 font-medium">{course.title}</td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`rounded px-2 py-1 text-xs ${
-                          course.status === "APPROVED"
-                            ? "bg-success/15 text-success"
-                            : course.status === "REJECTED"
-                            ? "bg-danger/15 text-danger"
-                            : "bg-warning/15 text-warning"
-                        }`}
+                      <Badge
+                        tone={course.status === "APPROVED" ? "success" : course.status === "REJECTED" ? "danger" : "warning"}
                       >
                         {course.status === "APPROVED"
                           ? "منشور"
                           : course.status === "REJECTED"
                           ? "مرفوض"
                           : "بانتظار مراجعة"}
-                      </span>
+                      </Badge>
                     </td>
                     <td className="px-4 py-3">{course.isFree ? "مجاني" : `${course.price} جنيه`}</td>
                     <td className="px-4 py-3">{course._count.enrollments}</td>

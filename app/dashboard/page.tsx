@@ -5,6 +5,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PageShell from "@/components/ui/PageShell";
 import Icon from "@/components/ui/Icons";
+import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -58,16 +59,16 @@ export default async function DashboardPage() {
         <h2 className="mb-5 text-xl font-bold text-ink-900">كورساتي</h2>
 
         {enrollments.length === 0 ? (
-          <div className="rounded-xl border border-white/10 bg-sand-50/60 px-6 py-12 text-center">
-            <p className="text-lg font-semibold text-ink-800">لم تسجّل في أي كورس بعد</p>
-            <p className="mt-2 text-sm text-ink-500">ابدأ بالتصفح واختار أول مهارة تعلّمها.</p>
-            <Link
-              href="/courses"
-              className="mt-5 inline-flex rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-[#0b0d10] transition hover:bg-brand-600"
-            >
-              تصفح الكورسات
-            </Link>
-          </div>
+          <EmptyState
+            title="لم تسجّل في أي كورس بعد"
+            description="ابدأ بالتصفح واختار أول مهارة تعلّمها."
+            icon="book"
+            action={
+              <Link href="/courses" className="btn-primary">
+                تصفح الكورسات
+              </Link>
+            }
+          />
         ) : (
           <div className="space-y-3">
             {enrollments.map((enrollment) => {
