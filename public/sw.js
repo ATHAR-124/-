@@ -19,11 +19,8 @@ function isCacheableAsset(url, request) {
   if (request.method !== "GET") return false;
   if (request.headers.has("range")) return false;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return false;
-  return (
-    url.pathname.startsWith("/_next/static/") ||
-    url.pathname.startsWith("/icons/") ||
-    /\.(css|js|woff2?|png|jpg|jpeg|svg)$/.test(url.pathname)
-  );
+  // Allowlist of static, non-user content only. Never cache uploads or pages.
+  return url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/");
 }
 
 self.addEventListener("fetch", (event) => {

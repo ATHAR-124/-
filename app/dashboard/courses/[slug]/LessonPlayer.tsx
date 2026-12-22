@@ -83,7 +83,7 @@ export default function LessonPlayer({
   const activeCompleted = completed.has(active.id);
 
   return (
-      <section className="surface overflow-hidden">
+    <section className="surface overflow-hidden">
       <div className="border-b border-white/10 p-5">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="font-semibold text-ink-800">تقدّمك في الكورس</span>

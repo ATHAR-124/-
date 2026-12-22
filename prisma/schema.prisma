@@ -26,7 +26,6 @@ model User {
   enrollments     Enrollment[]
   reviews         Review[]
   activityLogs    ActivityLog[]  @relation("UserActivityLogs")
-  targetLogs      ActivityLog[]  @relation("UserTargetLogs")
   supportTickets  SupportTicket[]
   ticketReplies   TicketReply[]
   aiConversations AiConversation[]
@@ -238,7 +237,6 @@ model ActivityLog {
   createdAt  DateTime @default(now())
 
   actor      User       @relation("UserActivityLogs", fields: [actorId], references: [id], onDelete: Cascade)
-  targetUser User?      @relation("UserTargetLogs", fields: [targetId], references: [id], onDelete: SetNull)
 }
 
 enum TicketType {

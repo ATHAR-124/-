@@ -48,7 +48,7 @@ export default function AdminShell({
 
   return (
     <div dir="rtl" className="flex min-h-screen bg-sand-50 text-ink-900">
-      <aside className="hidden w-64 shrink-0 flex-col border-l border-white/[0.06] bg-[#080a0e] px-4 py-6 md:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-l border-white/[0.06] bg-sand-50 px-4 py-6 md:flex">
         <div className="mb-8 flex items-center gap-3 px-2">
           <BrandLogo size={40} />
           <div>
@@ -117,7 +117,7 @@ export default function AdminShell({
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition ${
                       active
                         ? "bg-brand-500/15 text-brand-400 ring-1 ring-brand-400/25"
                         : "text-ink-500 hover:bg-white/5 hover:text-ink-800"
@@ -128,6 +128,9 @@ export default function AdminShell({
                   </Link>
                 );
               })}
+              <div className="shrink-0 pr-1">
+                <LogoutButton />
+              </div>
             </nav>
           </div>
         </header>

@@ -31,6 +31,11 @@ export default async function AdminPaymentsPage() {
         <p className="mt-1 text-sm text-ink-500">مراجعة إثباتات التحويل ومنح الوصول للكورسات</p>
       </header>
 
+      {payments.length === 0 ? (
+        <div className="surface">
+          <EmptyState title="لا توجد دفعات" icon="payments" />
+        </div>
+      ) : (
       <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -89,8 +94,8 @@ export default async function AdminPaymentsPage() {
             ))}
           </tbody>
         </table>
-        {payments.length === 0 && <EmptyState title="لا توجد دفعات" icon="payments" />}
       </div>
+      )}
     </div>
   );
 }

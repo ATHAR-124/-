@@ -113,3 +113,8 @@ test("service worker ignores cross-origin requests", () => {
   const sw = loadServiceWorker();
   assert.equal(sw.dispatch(request("https://media.w3.org/2010/05/sintel/trailer.mp4")), undefined);
 });
+
+test("service worker never caches uploaded files", () => {
+  const sw = loadServiceWorker();
+  assert.equal(sw.dispatch(request("http://localhost/uploads/support/receipt.jpg")), undefined);
+});

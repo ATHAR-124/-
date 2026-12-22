@@ -26,6 +26,11 @@ export default async function AdminReviewsPage() {
         <p className="mt-1 text-sm text-ink-500">مراجعة تقييمات الأعضاء وحذف المخالف منها</p>
       </header>
 
+      {reviews.length === 0 ? (
+        <div className="surface">
+          <EmptyState title="لا توجد تقييمات" icon="star" />
+        </div>
+      ) : (
       <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -59,8 +64,8 @@ export default async function AdminReviewsPage() {
             ))}
           </tbody>
         </table>
-        {reviews.length === 0 && <EmptyState title="لا توجد تقييمات" icon="star" />}
       </div>
+      )}
     </div>
   );
 }

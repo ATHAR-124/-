@@ -10,8 +10,11 @@ test("manifest exposes the app metadata and existing icons", () => {
   assert.equal(m.display, "standalone");
   assert.equal(m.dir, "rtl");
   assert.equal(m.lang, "ar");
+  assert.equal(m.start_url, "/");
+  assert.equal(m.theme_color, "#07090d");
   const icons = m.icons ?? [];
   assert.deepEqual(icons.map((i) => i.sizes).sort(), ["192x192", "512x512", "512x512"]);
+  assert.ok(icons.some((i) => i.purpose === "maskable"));
   for (const icon of icons) {
     const file = join(process.cwd(), "public", String(icon.src).replace(/^\//, ""));
     assert.ok(existsSync(file), `missing icon ${icon.src}`);

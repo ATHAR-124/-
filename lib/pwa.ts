@@ -2,6 +2,12 @@ export function isIosDevice(userAgent: string): boolean {
   return /iPhone|iPad|iPod/i.test(userAgent);
 }
 
+// iPadOS 13+ reports a desktop Safari user agent, so touch points are needed to tell it apart.
+export function isIosInstallable(userAgent: string, maxTouchPoints: number): boolean {
+  if (isIosDevice(userAgent)) return true;
+  return /Macintosh/i.test(userAgent) && maxTouchPoints > 1;
+}
+
 export function isStandalone(displayMode: string, navigatorStandalone = false): boolean {
   if (navigatorStandalone) return true;
   return displayMode === "standalone" || displayMode === "minimal-ui" || displayMode === "fullscreen";

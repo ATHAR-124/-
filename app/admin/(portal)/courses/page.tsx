@@ -72,6 +72,11 @@ export default async function AdminCoursesPage() {
         </form>
       </details>
 
+      {courses.length === 0 ? (
+        <div className="surface">
+          <EmptyState title="لا توجد كورسات" description="لسه مفيش كورسات مضافة للمنصة." />
+        </div>
+      ) : (
       <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -175,10 +180,8 @@ export default async function AdminCoursesPage() {
             ))}
           </tbody>
         </table>
-        {courses.length === 0 && (
-          <EmptyState title="لا توجد كورسات" description="لسه مفيش كورسات مضافة للمنصة." />
-        )}
       </div>
+      )}
     </div>
   );
 }

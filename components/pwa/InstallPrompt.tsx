@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Icon from "@/components/ui/Icons";
 import {
-  isIosDevice,
+  isIosInstallable,
   isStandalone,
   safeStorageGet,
   safeStorageSet,
@@ -33,7 +33,7 @@ export default function InstallPrompt() {
 
   useEffect(() => {
     setDismissed(safeStorageGet(getStorage(), DISMISS_KEY) === "1");
-    setIsIos(isIosDevice(navigator.userAgent));
+    setIsIos(isIosInstallable(navigator.userAgent, navigator.maxTouchPoints));
     setStandalone(
       isStandalone(
         window.matchMedia("(display-mode: standalone)").matches ? "standalone" : "browser",
@@ -61,7 +61,7 @@ export default function InstallPrompt() {
     <div className="surface fixed inset-x-3 bottom-3 z-50 p-4 md:right-auto md:max-w-sm">
       <div className="flex items-start gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-brand-400">
-          <Icon name="install" className="h-4.5 w-4.5" />
+          <Icon name="install" className="h-4 w-4" />
         </span>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-ink-900">ثبّت تطبيق أثر</p>
@@ -74,7 +74,17 @@ export default function InstallPrompt() {
       </div>
       <div className="mt-3 flex gap-2">
         {!isIos && promptEvent ? (
-          <button type="button" className="btn-primary flex-1" onClick={() => promptEvent.prompt()}>
+          <button
+            type="button"
+            className="btn-primary flex-1"
+            onClick={async () => {
+              try {
+                await promptEvent.prompt();
+              } finally {
+                setPromptEvent(null);
+              }
+            }}
+          >
             تثبيت
           </button>
         ) : null}

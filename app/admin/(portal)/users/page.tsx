@@ -32,6 +32,11 @@ export default async function AdminUsersPage() {
         <p className="mt-1 text-sm text-ink-500">عرض الحسابات وحالة نشاطها على المنصة</p>
       </header>
 
+      {users.length === 0 ? (
+        <div className="surface">
+          <EmptyState title="لا يوجد مستخدمون" icon="users" />
+        </div>
+      ) : (
       <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -82,8 +87,8 @@ export default async function AdminUsersPage() {
             ))}
           </tbody>
         </table>
-        {users.length === 0 && <EmptyState title="لا يوجد مستخدمون" icon="users" />}
       </div>
+      )}
     </div>
   );
 }
