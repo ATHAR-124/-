@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import CsrfField from "@/components/ui/CsrfField";
+import EmptyState from "@/components/ui/EmptyState";
 import { deleteReview } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export default async function AdminReviewsPage() {
         <p className="mt-1 text-sm text-ink-500">مراجعة تقييمات الأعضاء وحذف المخالف منها</p>
       </header>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-white shadow-card">
+      <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-right text-ink-500">
@@ -41,7 +42,7 @@ export default async function AdminReviewsPage() {
               <tr key={review.id} className="border-b border-white/10 last:border-b-0">
                 <td className="px-4 py-3">{review.user.name || review.user.email}</td>
                 <td className="px-4 py-3">
-                  <Link href={`/courses/${review.course.slug}`} className="text-brand-700 hover:underline">
+                  <Link href={`/courses/${review.course.slug}`} className="text-brand-400 hover:underline">
                     {review.course.title}
                   </Link>
                 </td>
@@ -58,7 +59,7 @@ export default async function AdminReviewsPage() {
             ))}
           </tbody>
         </table>
-        {reviews.length === 0 && <p className="py-8 text-center text-ink-500">لا توجد تقييمات.</p>}
+        {reviews.length === 0 && <EmptyState title="لا توجد تقييمات" icon="star" />}
       </div>
     </div>
   );

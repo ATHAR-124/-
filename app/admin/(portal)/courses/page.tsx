@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import CsrfField from "@/components/ui/CsrfField";
+import Badge from "@/components/ui/Badge";
+import EmptyState from "@/components/ui/EmptyState";
 import { setCourseStatus } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +23,7 @@ export default async function AdminCoursesPage() {
         <p className="mt-1 text-sm text-ink-500">مراجعة الكورسات ونشرها أو رفضها</p>
       </header>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-white shadow-card">
+      <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-right text-ink-500">
@@ -37,18 +39,19 @@ export default async function AdminCoursesPage() {
             {courses.map((course) => (
               <tr key={course.id} className="border-b border-white/10 last:border-b-0">
                 <td className="px-4 py-3">
-                  <Link href={`/courses/${course.slug}`} className="font-medium text-brand-700 hover:underline">
+                  <Link href={`/courses/${course.slug}`} className="font-medium text-brand-400 hover:underline">
                     {course.title}
                   </Link>
                 </td>
                 <td className="px-4 py-3">{course.instructor.name || course.instructor.email}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded px-2 py-1 text-xs ${
-                    course.status === "APPROVED" ? "bg-success/15 text-success" :
-                    course.status === "REJECTED" ? "bg-danger/15 text-danger" : "bg-warning/15 text-warning"
-                  }`}>
+                  <Badge
+                    tone={
+                      course.status === "APPROVED" ? "success" : course.status === "REJECTED" ? "danger" : "warning"
+                    }
+                  >
                     {course.status === "APPROVED" ? "منشور" : course.status === "REJECTED" ? "مرفوض" : "معلّق"}
-                  </span>
+                  </Badge>
                 </td>
                 <td className="px-4 py-3">{course.isFree ? "مجاني" : `${course.price} جنيه`}</td>
                 <td className="px-4 py-3">{course._count.enrollments}</td>
@@ -76,7 +79,9 @@ export default async function AdminCoursesPage() {
             ))}
           </tbody>
         </table>
-        {courses.length === 0 && <p className="py-8 text-center text-ink-500">لا توجد كورسات.</p>}
+        {courses.length === 0 && (
+          <EmptyState title="لا توجد كورسات" description="لسه مفيش كورسات مضافة للمنصة." />
+        )}
       </div>
     </div>
   );

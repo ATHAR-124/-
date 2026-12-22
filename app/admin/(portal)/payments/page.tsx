@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import CsrfField from "@/components/ui/CsrfField";
+import Badge from "@/components/ui/Badge";
+import EmptyState from "@/components/ui/EmptyState";
 import { setPaymentStatus } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +31,7 @@ export default async function AdminPaymentsPage() {
         <p className="mt-1 text-sm text-ink-500">مراجعة إثباتات التحويل ومنح الوصول للكورسات</p>
       </header>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-white shadow-card">
+      <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-right text-ink-500">
@@ -46,19 +48,20 @@ export default async function AdminPaymentsPage() {
               <tr key={payment.id} className="border-b border-white/10 last:border-b-0">
                 <td className="px-4 py-3">{payment.enrollment.user.name || payment.enrollment.user.email}</td>
                 <td className="px-4 py-3">
-                  <Link href={`/courses/${payment.enrollment.course.slug}`} className="text-brand-700 hover:underline">
+                  <Link href={`/courses/${payment.enrollment.course.slug}`} className="text-brand-400 hover:underline">
                     {payment.enrollment.course.title}
                   </Link>
                 </td>
                 <td className="px-4 py-3">{payment.amount} جنيه</td>
                 <td className="max-w-[200px] truncate px-4 py-3 text-ink-500">{payment.proof || "—"}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded px-2 py-1 text-xs ${
-                    payment.status === "CONFIRMED" ? "bg-success/15 text-success" :
-                    payment.status === "REJECTED" ? "bg-danger/15 text-danger" : "bg-warning/15 text-warning"
-                  }`}>
+                  <Badge
+                    tone={
+                      payment.status === "CONFIRMED" ? "success" : payment.status === "REJECTED" ? "danger" : "warning"
+                    }
+                  >
                     {payment.status === "CONFIRMED" ? "مؤكد" : payment.status === "REJECTED" ? "مرفوض" : "معلّق"}
-                  </span>
+                  </Badge>
                 </td>
                 <td className="px-4 py-3">
                   {payment.status !== "CONFIRMED" ? (
@@ -86,7 +89,7 @@ export default async function AdminPaymentsPage() {
             ))}
           </tbody>
         </table>
-        {payments.length === 0 && <p className="py-8 text-center text-ink-500">لا توجد دفعات.</p>}
+        {payments.length === 0 && <EmptyState title="لا توجد دفعات" icon="payments" />}
       </div>
     </div>
   );

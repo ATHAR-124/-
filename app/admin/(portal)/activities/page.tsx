@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -19,13 +20,13 @@ export default async function AdminActivitiesPage() {
         <p className="mt-1 text-sm text-ink-500">سجل بالإجراءات التي نفذها فريق الإدارة</p>
       </header>
 
-      <div className="rounded-xl border border-white/10 bg-white p-5 shadow-card">
+      <div className="surface p-5">
         {activities.length === 0 ? (
-          <p className="py-8 text-center text-sm text-ink-500">لا توجد أنشطة مسجلة.</p>
+          <EmptyState title="لا توجد أنشطة مسجلة" icon="activity" />
         ) : (
           <div className="space-y-3">
             {activities.map((activity) => (
-              <div key={activity.id} className="rounded-lg border border-white/10 p-3">
+              <div key={activity.id} className="surface-muted p-3">
                 <div className="flex items-center justify-between gap-4">
                   <div className="text-sm text-ink-800">
                     <span className="font-semibold">{activity.action}</span>

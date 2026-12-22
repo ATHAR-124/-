@@ -39,7 +39,7 @@ export default function AdminManagement({
   return (
     <div className="space-y-8">
       <div className="grid gap-6 lg:grid-cols-3">
-        <form action={createFormAction} className="space-y-4 rounded-xl border border-white/10 bg-white p-5 shadow-card lg:col-span-1">
+        <form action={createFormAction} className="space-y-4 surface p-5 lg:col-span-1">
           <h2 className="text-lg font-bold">إنشاء مدير جديد</h2>
           <p className="text-xs text-ink-500">كلمة المرور المؤقتة تظهر مرة واحدة بعد الإنشاء.</p>
 
@@ -68,7 +68,7 @@ export default function AdminManagement({
           )}
         </form>
 
-        <div className="overflow-x-auto rounded-xl border border-white/10 bg-white shadow-card lg:col-span-2">
+        <div className="surface overflow-x-auto lg:col-span-2">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-white/10 text-right text-ink-500">

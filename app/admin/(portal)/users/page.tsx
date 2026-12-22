@@ -1,6 +1,8 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import CsrfField from "@/components/ui/CsrfField";
+import Badge from "@/components/ui/Badge";
+import EmptyState from "@/components/ui/EmptyState";
 import { toggleUser } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +32,7 @@ export default async function AdminUsersPage() {
         <p className="mt-1 text-sm text-ink-500">عرض الحسابات وحالة نشاطها على المنصة</p>
       </header>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-white shadow-card">
+      <div className="surface overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-right text-ink-500">
@@ -50,9 +52,7 @@ export default async function AdminUsersPage() {
                 <td className="px-4 py-3" dir="ltr">{user.email}</td>
                 <td className="px-4 py-3">{user.role}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded px-2 py-1 text-xs ${user.isActive ? "bg-success/15 text-success" : "bg-danger/15 text-danger"}`}>
-                    {user.isActive ? "نشط" : "موقوف"}
-                  </span>
+                  <Badge tone={user.isActive ? "success" : "danger"}>{user.isActive ? "نشط" : "موقوف"}</Badge>
                 </td>
                 <td className="px-4 py-3 text-xs text-ink-500">
                   {user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString("ar-EG") : "—"}
@@ -82,7 +82,7 @@ export default async function AdminUsersPage() {
             ))}
           </tbody>
         </table>
-        {users.length === 0 && <p className="py-8 text-center text-ink-500">لا يوجد مستخدمون.</p>}
+        {users.length === 0 && <EmptyState title="لا يوجد مستخدمون" icon="users" />}
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ export default function AccountForm({ mustChangePassword }: { mustChangePassword
   }, [state.success]);
 
   return (
-    <form action={formAction} className="max-w-lg space-y-5 rounded-xl border border-white/10 bg-white p-6 shadow-card">
+    <form action={formAction} className="max-w-lg space-y-5 surface p-6">
       {mustChangePassword && (
         <p className="rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
           يجب تغيير كلمة المرور المؤقتة قبل الوصول إلى باقي أقسام الإدارة.
