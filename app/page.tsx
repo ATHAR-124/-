@@ -40,7 +40,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="eyebrow">بسيطة وواضحة</p>
-                <h2 className="mt-3 text-3xl font-extrabold text-ink-900 md:text-4xl">كيف تمشي على المنصة</h2>
+                <h2 className="mt-3 text-3xl font-extrabold text-ink-900 md:text-4xl">كيف تتعامل مع المنصة</h2>
               </div>
               <p className="max-w-sm text-sm leading-7 text-ink-500">
                 ثلاث خطوات قصيرة تفصلك عن أول مهارة تطبّقها في يومك.
