@@ -35,3 +35,9 @@ export function safeStorageSet(storage: WritableStorage | null, key: string, val
     // Storage can be blocked or full; the hint simply reappears next time.
   }
 }
+
+const INSTALL_HIDDEN_PATHS = ["/admin", "/login", "/register"];
+
+export function shouldShowInstallPromptOnPath(pathname: string): boolean {
+  return !INSTALL_HIDDEN_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isIosDevice, isStandalone, safeStorageGet, safeStorageSet, shouldShowInstallHint } from "../lib/pwa.ts";
+import { isIosDevice, isStandalone, safeStorageGet, safeStorageSet, shouldShowInstallHint, shouldShowInstallPromptOnPath } from "../lib/pwa.ts";
 
 test("isIosDevice detects iPhone and iPad user agents", () => {
   assert.equal(isIosDevice("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"), true);
@@ -42,4 +42,14 @@ test("safeStorageSet never throws", () => {
   };
   assert.doesNotThrow(() => safeStorageSet(blocked, "k", "1"));
   assert.doesNotThrow(() => safeStorageSet(null, "k", "1"));
+});
+
+test("install prompt is hidden on admin and auth paths only", () => {
+  assert.equal(shouldShowInstallPromptOnPath("/"), true);
+  assert.equal(shouldShowInstallPromptOnPath("/courses"), true);
+  assert.equal(shouldShowInstallPromptOnPath("/admin"), false);
+  assert.equal(shouldShowInstallPromptOnPath("/admin/login"), false);
+  assert.equal(shouldShowInstallPromptOnPath("/login"), false);
+  assert.equal(shouldShowInstallPromptOnPath("/register"), false);
+  assert.equal(shouldShowInstallPromptOnPath("/loginfoo"), true);
 });
