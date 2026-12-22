@@ -103,6 +103,9 @@ export default async function InstructorDashboard() {
                           ? "مرفوض"
                           : "بانتظار مراجعة"}
                       </Badge>
+                      {course.status !== "APPROVED" && course.rejectReason ? (
+                        <p className="mt-1 max-w-56 text-xs leading-5 text-warning">{course.rejectReason}</p>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3">{course.isFree ? "مجاني" : `${course.price} جنيه`}</td>
                     <td className="px-4 py-3">{course._count.enrollments}</td>

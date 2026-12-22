@@ -31,6 +31,12 @@ export default function AdminShell({
 
   const allLinks: AdminLink[] = [
     ...links,
+    ...(admin.role === "SUPER_ADMIN" || admin.canViewSupport
+      ? [{ href: "/admin/support", label: "الدعم", icon: "mail" as IconName }]
+      : []),
+    ...(admin.role === "SUPER_ADMIN" || admin.canViewAi
+      ? [{ href: "/admin/ai-conversations", label: "محادثات AI", icon: "spark" as IconName }]
+      : []),
     ...(isSuper ? [{ href: "/admin/admins", label: "إدارة الأدمن", icon: "shield" as IconName }] : []),
     { href: "/admin/account", label: "حسابي", icon: "settings" },
   ];

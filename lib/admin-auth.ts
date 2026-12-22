@@ -2,6 +2,9 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "./auth-options";
 import { prisma } from "./prisma";
+import { canViewAi, canViewSupport } from "./permissions";
+
+export { canViewAi, canViewSupport };
 
 export type AdminRole = "ADMIN" | "SUPER_ADMIN";
 
@@ -13,6 +16,8 @@ export interface AdminIdentity {
   tokenVersion: number;
   mustChangePassword: boolean;
   lastLoginAt: Date | null;
+  canViewSupport: boolean;
+  canViewAi: boolean;
 }
 
 /**
@@ -38,6 +43,8 @@ export async function getAdminApiSession(): Promise<AdminIdentity | null> {
       tokenVersion: true,
       mustChangePassword: true,
       lastLoginAt: true,
+      canViewSupport: true,
+      canViewAi: true,
     },
   });
 
@@ -53,6 +60,8 @@ export async function getAdminApiSession(): Promise<AdminIdentity | null> {
     tokenVersion: user.tokenVersion,
     mustChangePassword: user.mustChangePassword,
     lastLoginAt: user.lastLoginAt,
+    canViewSupport: user.canViewSupport,
+    canViewAi: user.canViewAi,
   };
 }
 
@@ -66,5 +75,17 @@ export async function requireAdmin(options?: { allowPasswordChange?: boolean }):
 export async function requireSuperAdmin(): Promise<AdminIdentity> {
   const admin = await requireAdmin();
   if (admin.role !== "SUPER_ADMIN") redirect("/admin");
+  return admin;
+}
+
+export async function requireSupportAccess(): Promise<AdminIdentity> {
+  const admin = await requireAdmin();
+  if (!canViewSupport(admin)) redirect("/admin");
+  return admin;
+}
+
+export async function requireAiAccess(): Promise<AdminIdentity> {
+  const admin = await requireAdmin();
+  if (!canViewAi(admin)) redirect("/admin");
   return admin;
 }

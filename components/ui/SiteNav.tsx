@@ -9,6 +9,7 @@ const links = [
   { href: "/", label: "الرئيسية", exact: true },
   { href: "/courses", label: "الكورسات" },
   { href: "/dashboard", label: "لوحتي" },
+  { href: "/support", label: "الدعم" },
 ];
 
 export default function SiteNav() {

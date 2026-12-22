@@ -3,6 +3,9 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
+import CsrfField from "@/components/ui/CsrfField";
+import Badge from "@/components/ui/Badge";
+import { updateOwnCourse } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -37,12 +40,50 @@ export default async function InstructorCoursePage({
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-bold text-ink-900">{course.title}</h1>
-            <p className="text-ink-500 mt-1">الحالة: {course.status === "APPROVED" ? "منشور" : course.status === "REJECTED" ? "مرفوض" : "بانتظار المراجعة"}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Badge
+                tone={course.status === "APPROVED" ? "success" : course.status === "REJECTED" ? "danger" : "warning"}
+              >
+                {course.status === "APPROVED" ? "منشور" : course.status === "REJECTED" ? "مرفوض" : "بانتظار المراجعة"}
+              </Badge>
+              {course.rejectReason ? (
+                <span className="text-xs text-warning">ملاحظات الإدارة: {course.rejectReason}</span>
+              ) : null}
+            </div>
           </div>
           <Link href={`/courses/${course.slug}`} className="px-4 py-2 border border-brand-300 rounded-lg text-sm hover:bg-brand-50">
             عرض الصفحة العامة
           </Link>
         </div>
+
+        <details className="surface mb-8 p-5">
+          <summary className="cursor-pointer text-sm font-bold text-ink-800">تعديل بيانات الكورس</summary>
+          <form action={updateOwnCourse.bind(null, course.id)} className="mt-4 grid gap-4 md:grid-cols-2">
+            <CsrfField />
+            <label className="text-sm md:col-span-2">
+              <span className="mb-1 block text-ink-600">العنوان</span>
+              <input name="title" defaultValue={course.title} required className="w-full" />
+            </label>
+            <label className="text-sm md:col-span-2">
+              <span className="mb-1 block text-ink-600">الوصف</span>
+              <textarea name="description" defaultValue={course.description} required rows={4} className="w-full" />
+            </label>
+            <label className="text-sm">
+              <span className="mb-1 block text-ink-600">التصنيف</span>
+              <input name="category" defaultValue={course.category ?? ""} className="w-full" />
+            </label>
+            <label className="text-sm">
+              <span className="mb-1 block text-ink-600">رابط الغلاف</span>
+              <input name="coverImage" defaultValue={course.coverImage ?? ""} className="w-full" dir="ltr" />
+            </label>
+            <p className="text-xs leading-6 text-ink-400 md:col-span-2">
+              أي تعديل يعيد الكورس إلى &quot;بانتظار المراجعة&quot; حتى يوافق عليه فريق الإدارة.
+            </p>
+            <div className="md:col-span-2">
+              <button className="btn-primary">حفظ وإرسال للمراجعة</button>
+            </div>
+          </form>
+        </details>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="surface p-5">

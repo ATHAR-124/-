@@ -10,6 +10,7 @@ import {
   toggleAdminAction,
   type AdminActionState,
 } from "./actions";
+import { setAdminPermission } from "../actions";
 
 export interface AdminRow {
   id: string;
@@ -18,6 +19,8 @@ export interface AdminRow {
   role: "ADMIN" | "SUPER_ADMIN";
   isActive: boolean;
   mustChangePassword: boolean;
+  canViewSupport: boolean;
+  canViewAi: boolean;
   createdAt: string;
   lastLoginAt: string | null;
 }
@@ -78,6 +81,7 @@ export default function AdminManagement({
                 <th className="px-4 py-3">الحالة</th>
                 <th className="px-4 py-3">أُنشئ في</th>
                 <th className="px-4 py-3">آخر دخول</th>
+                <th className="px-4 py-3">الصلاحيات</th>
                 <th className="px-4 py-3">إجراءات</th>
               </tr>
             </thead>
@@ -99,6 +103,34 @@ export default function AdminManagement({
                     </td>
                     <td className="px-4 py-3 text-xs text-ink-500">{date(admin.createdAt)}</td>
                     <td className="px-4 py-3 text-xs text-ink-500">{date(admin.lastLoginAt)}</td>
+                    <td className="px-4 py-3">
+                      {isSuper ? (
+                        <span className="text-xs text-ink-400">كل الصلاحيات</span>
+                      ) : (
+                        <div className="space-y-1.5">
+                          {(
+                            [
+                              { key: "support", label: "تذاكر الدعم", value: admin.canViewSupport },
+                              { key: "ai", label: "محادثات AI", value: admin.canViewAi },
+                            ] as const
+                          ).map((permission) => (
+                            <form key={permission.key} action={setAdminPermission} className="flex items-center gap-1.5">
+                              <CsrfField />
+                              <input type="hidden" name="id" value={admin.id} />
+                              <input type="hidden" name="permission" value={permission.key} />
+                              <input type="hidden" name="value" value={String(!permission.value)} />
+                              <span className="text-xs text-ink-500">{permission.label}:</span>
+                              <Badge tone={permission.value ? "success" : "muted"}>
+                                {permission.value ? "مفعّل" : "متوقف"}
+                              </Badge>
+                              <button className="rounded border border-brand-300 px-1.5 py-0.5 text-[11px] hover:bg-brand-50">
+                                {permission.value ? "إيقاف" : "تفعيل"}
+                              </button>
+                            </form>
+                          ))}
+                        </div>
+                      )}
+                    </td>
                     <td className="px-4 py-3">
                       {isSuper || isSelf ? (
                         <span className="text-xs text-ink-400">محمي</span>

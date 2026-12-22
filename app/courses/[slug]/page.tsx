@@ -368,9 +368,14 @@ export default async function CoursePage({
                     <Icon name="shield" className="h-4 w-4 text-brand-400" />
                     معلومات الدفع
                   </h3>
+                  {course.paymentWallet ? (
+                    <p className="mt-2 text-xs leading-6 text-ink-500">
+                      محفظة الدفع: <span className="font-semibold text-ink-700" dir="ltr">{course.paymentWallet}</span>
+                    </p>
+                  ) : null}
                   <p className="mt-2 text-xs leading-6 text-ink-500">
-                    الدفع عبر تحويل محفظة (فودافون كاش/انستاباي) ويُفعّل يدويًا من الإدارة.
-                    أرسل إثبات التحويل بعد الدفع.
+                    {course.paymentInstructions ||
+                      "الدفع عبر تحويل محفظة (فودافون كاش/انستاباي) ويُفعّل يدويًا من الإدارة. أرسل إثبات التحويل بعد الدفع."}
                   </p>
                 </div>
               </div>

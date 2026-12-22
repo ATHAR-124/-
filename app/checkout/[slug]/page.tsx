@@ -102,7 +102,14 @@ export default async function CheckoutPage({
                 <>
                   <div className="space-y-2 rounded-lg border border-brand-200/30 bg-brand-500/[0.08] p-4 text-sm text-brand-400">
                     <p className="font-medium">تعليمات الدفع (يدوي)</p>
-                    <p>حوّل المبلغ عبر فودافون كاش / إنستاباي ثم أرسل إثبات التحويل للأدمن.</p>
+                    {course.paymentWallet ? (
+                      <p>
+                        حوّل المبلغ إلى: <span className="font-semibold" dir="ltr">{course.paymentWallet}</span>
+                      </p>
+                    ) : (
+                      <p>حوّل المبلغ عبر فودافون كاش / إنستاباي ثم أرسل إثبات التحويل للأدمن.</p>
+                    )}
+                    {course.paymentInstructions ? <p>{course.paymentInstructions}</p> : null}
                     <p>بعد التأكيد اليدوي من الأدمن سيُفتح لك الوصول.</p>
                   </div>
 

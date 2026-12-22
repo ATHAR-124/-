@@ -15,6 +15,8 @@ model User {
   role         Role     @default(MEMBER)
   isActive     Boolean  @default(true)
   mustChangePassword Boolean @default(false)
+  canViewSupport Boolean @default(false)
+  canViewAi      Boolean @default(false)
   tokenVersion Int      @default(0)
   lastLoginAt  DateTime?
   createdAt    DateTime @default(now())
@@ -25,6 +27,9 @@ model User {
   reviews         Review[]
   activityLogs    ActivityLog[]  @relation("UserActivityLogs")
   targetLogs      ActivityLog[]  @relation("UserTargetLogs")
+  supportTickets  SupportTicket[]
+  ticketReplies   TicketReply[]
+  aiConversations AiConversation[]
 }
 
 enum Role {
@@ -43,7 +48,11 @@ model Course {
   price         Int       // in EGP cents
   isFree        Boolean  @default(false)
   language      Language
+  category      String?
   status        CourseStatus @default(PENDING)
+  rejectReason  String?
+  paymentInstructions String?
+  paymentWallet String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -230,4 +239,80 @@ model ActivityLog {
 
   actor      User       @relation("UserActivityLogs", fields: [actorId], references: [id], onDelete: Cascade)
   targetUser User?      @relation("UserTargetLogs", fields: [targetId], references: [id], onDelete: SetNull)
+}
+
+enum TicketType {
+  TECHNICAL
+  PAYMENT
+  COURSE
+  OTHER
+}
+
+enum TicketStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum AiMessageRole {
+  USER
+  ASSISTANT
+}
+
+model SupportTicket {
+  id          String       @id @default(cuid())
+  userId      String
+  type        TicketType
+  description String
+  screenshot  String?
+  status      TicketStatus @default(NEW)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  replies TicketReply[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model TicketReply {
+  id        String   @id @default(cuid())
+  ticketId  String
+  authorId  String
+  body      String
+  isStaff   Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+}
+
+model AiConversation {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String?
+  flagged   Boolean  @default(false)
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AiMessage[]
+
+  @@index([userId])
+}
+
+model AiMessage {
+  id             String        @id @default(cuid())
+  conversationId String
+  role           AiMessageRole
+  content        String
+  createdAt      DateTime      @default(now())
+
+  conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
 }

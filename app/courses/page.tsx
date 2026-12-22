@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import PageShell from "@/components/ui/PageShell";
 import CourseCard from "@/components/courses/CourseCard";
 import Icon from "@/components/ui/Icons";
+import CourseAssistant from "@/components/ai/CourseAssistant";
 
 export const dynamic = "force-dynamic";
 
@@ -110,6 +111,10 @@ export default async function CoursesPage({
           </div>
         </div>
       </form>
+
+      <div className="mb-8">
+        <CourseAssistant />
+      </div>
 
       <div className="mb-5 flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-ink-500">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import HomeHero from "@/components/hero/HomeHero";
-import ExploreHub from "@/components/home/ExploreHub";
 import SiteFooter from "@/components/ui/SiteFooter";
 import Icon from "@/components/ui/Icons";
 
@@ -31,7 +30,6 @@ export default function HomePage() {
   return (
     <main dir="rtl" className="min-h-screen bg-sand-50 text-ink-900">
       <HomeHero />
-      <ExploreHub />
 
       <section className="mx-auto max-w-7xl px-4 pb-16">
         <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-7 md:p-12">

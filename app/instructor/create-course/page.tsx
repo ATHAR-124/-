@@ -12,8 +12,8 @@ export default function CreateCoursePage() {
   const [form, setForm] = useState({
     title: "",
     description: "",
-    price: "",
     language: "AR",
+    category: "",
     coverImage: "",
     lessonTitles: "",
     lessonDurations: "",
@@ -51,9 +51,8 @@ export default function CreateCoursePage() {
         body: JSON.stringify({
           title: form.title,
           description: form.description,
-          price: parseInt(form.price) || 0,
-          isFree: form.price === "",
           language: form.language,
+          category: form.category || undefined,
           coverImage: form.coverImage || undefined,
           lessons,
         }),
@@ -119,19 +118,17 @@ export default function CreateCoursePage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-ink-600 mb-1">السعر (جنيه)</label>
+                <label className="block text-sm font-medium text-ink-600 mb-1">التصنيف</label>
                 <input
-                  type="number"
-                  name="price"
-                  value={form.price}
+                  type="text"
+                  name="category"
+                  value={form.category}
                   onChange={handleChange}
-                  min={0}
-                  className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                  placeholder="0 للمجاني"
+                  className="w-full"
+                  placeholder="مثال: تطوير الذات"
                 />
-                <p className="text-xs text-ink-400 mt-1">اتركه فارغاً للكورس المجاني</p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink-600 mb-1">اللغة</label>
@@ -139,24 +136,27 @@ export default function CreateCoursePage() {
                   name="language"
                   value={form.language}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  className="w-full"
                 >
                   <option value="AR">عربي</option>
                   <option value="EN">English</option>
                 </select>
               </div>
-              <div>
+              <div className="md:col-span-2">
                 <label className="block text-sm font-medium text-ink-600 mb-1">رابط الغلاف</label>
                 <input
                   type="url"
                   name="coverImage"
                   value={form.coverImage}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-brand-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  className="w-full"
                   placeholder="https://..."
                 />
               </div>
             </div>
+            <p className="text-xs leading-6 text-ink-400">
+              السعر وبيانات الدفع يحددها فريق الإدارة بعد مراجعة الكورس.
+            </p>
           </div>
 
           {/* Lessons */}

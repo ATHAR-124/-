@@ -17,6 +17,8 @@ export default async function AdminsPage() {
       role: true,
       isActive: true,
       mustChangePassword: true,
+      canViewSupport: true,
+      canViewAi: true,
       createdAt: true,
       lastLoginAt: true,
     },

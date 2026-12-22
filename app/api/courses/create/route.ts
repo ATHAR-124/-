@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "غير مسجل" }, { status: 401 });
     }
 
-    if (session.user.role !== "INSTRUCTOR" && session.user.role !== "ADMIN") {
+    if (session.user.role !== "INSTRUCTOR") {
       return NextResponse.json({ error: "غير مصرح" }, { status: 403 });
     }
 
@@ -23,7 +23,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "طلب غير صالح" }, { status: 403 });
     }
 
-    const { title, description, price, isFree, language, coverImage, lessons } = body;
+    // Pricing and payment details are admin-only: instructors always start at 0 and unpublished pricing.
+    const { title, description, language, coverImage, category, lessons } = body;
 
     if (!title || !description) {
       return NextResponse.json({ error: "العنوان والوصف مطلوبان" }, { status: 400 });
@@ -51,9 +52,6 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const parsedPrice = Number.isFinite(Number(price)) && Number(price) > 0 ? Math.round(Number(price)) : 0;
-    const free = Boolean(isFree) || parsedPrice === 0;
-
     // Generate slug. Latin titles become readable slugs; Arabic titles fall back to a safe id.
     const slugBase = String(title)
       .toLowerCase()
@@ -68,9 +66,10 @@ export async function POST(request: NextRequest) {
         title: String(title).trim(),
         slug,
         description: String(description).trim(),
-        price: free ? 0 : parsedPrice,
-        isFree: free,
+        price: 0,
+        isFree: false,
         language: language === "EN" ? "EN" : "AR",
+        category: typeof category === "string" && category.trim() ? category.trim().slice(0, 80) : null,
         coverImage: typeof coverImage === "string" && coverImage.trim() ? coverImage.trim() : null,
         status: "PENDING",
         instructorId: session.user.id,
